@@ -29,11 +29,52 @@
   }
 
   function addButton(){
-    if(document.querySelector('.studentSubmitBtn')||!isStudent(session))return;
+    if(!isStudent(session))return;
     const slot=document.getElementById('googleSignInSlot'); if(!slot)return;
-    const b=document.createElement('button'); b.type='button'; b.className='studentSubmitBtn'; b.textContent='Submit Score'; b.onclick=open; slot.appendChild(b);
+    if(!slot.querySelector('.studentSubmitBtn:not(.studentSportsBtn)')){const b=document.createElement('button');b.type='button';b.className='studentSubmitBtn';b.textContent='Submit Score';b.onclick=open;slot.appendChild(b);}
+    if(!slot.querySelector('.studentSportsBtn')){const b=document.createElement('button');b.type='button';b.className='studentSubmitBtn studentSportsBtn';b.textContent='Suggest Sports';b.onclick=openSports;slot.appendChild(b);}
   }
-  function removeButton(){const b=document.querySelector('.studentSubmitBtn');if(b)b.remove();}
+  function removeButton(){document.querySelectorAll('.studentSubmitBtn').forEach(b=>b.remove());close();}
+
+  // One proposed change per season, with official values always fetched from the signed-in account.
+  async function openSports(){
+    if(!isStudent(session))return;
+    close();panel=document.createElement('div');panel.className='studentScoreOverlay';
+    const view=panel;
+    view.innerHTML=`<div class="studentScoreCard"><div class="studentScoreHead"><div><h2>Suggest Sports</h2><small>${esc(session.athlete.name)} · ${esc(session.athlete.gender)}</small></div><button class="studentScoreClose" type="button">Close</button></div><div class="studentNotice">Request a sport for each season. A coach must approve changes before they appear on your official profile or affect your sport bonus.</div><div class="studentScoreGrid"><div class="studentField full"><label for="studentSportSeason">Season</label><select id="studentSportSeason" disabled></select></div><div class="studentField"><label>Official sport</label><strong id="studentSportCurrent">Loading…</strong></div><div class="studentField"><label for="studentSportValue">Requested sport</label><select id="studentSportValue" disabled></select></div><div class="studentField full"><button id="studentSportSave" class="studentSubmitSave" type="button" disabled>Submit for Approval</button><div class="studentSubmitStatus" id="studentSportStatus" role="status" aria-live="polite"></div></div></div><div class="studentRecent"><h3>My Sport Requests</h3><div id="studentSportRecent" class="studentSubmitStatus">Loading…</div></div></div>`;
+    document.body.appendChild(view);view.querySelector('.studentScoreClose').onclick=close;view.addEventListener('click',e=>{if(e.target===view)close()});
+    const season=view.querySelector('#studentSportSeason'),sport=view.querySelector('#studentSportValue'),save=view.querySelector('#studentSportSave'),status=view.querySelector('#studentSportStatus'),current=view.querySelector('#studentSportCurrent');
+    let records=[],busy=false;
+    const setStatus=(msg,m)=>{status.textContent=msg;status.className='studentSubmitStatus'+(m?' '+m:'')};
+    const chosen=()=>records.find(x=>x.season===season.value);
+    function updateSave(){const rec=chosen();save.disabled=busy||!rec||!sport.value||(sport.value==='__NONE__'?'':sport.value)===rec.currentValue;}
+    function renderSeason(){
+      const rec=chosen();if(!rec)return;
+      current.textContent=rec.currentLabel;
+      sport.innerHTML='<option value="">Choose a change</option>'+rec.options.map(x=>`<option value="${esc(x.value)}">${esc(x.label)}</option>`).join('');
+      sport.disabled=busy;updateSave();
+    }
+    async function history(){
+      const holder=view.querySelector('#studentSportRecent');
+      try{const r=await window.globeAuthPost('studentMySportSubmissions');if(panel!==view)return;if(!r.ok)throw new Error(r.error||'Could not load requests.');
+        const list=Array.isArray(r.submissions)?r.submissions:[];
+        holder.innerHTML=list.length?list.map(x=>`<div class="studentRecentRow"><div><b>${esc(x.season)} · ${esc(x.originalLabel)} → ${esc(x.valueLabel)}</b><div class="studentRecentMeta">${x.submittedAt?new Date(x.submittedAt).toLocaleString():''}${x.reviewNote?' · '+esc(x.reviewNote):''}</div></div><div class="studentStatus ${esc(x.status)}">${esc(x.status)}</div></div>`).join(''):'No sport requests yet.';
+      }catch(e){if(panel===view)holder.textContent=e.message||String(e);}
+    }
+    season.onchange=renderSeason;sport.onchange=updateSave;
+    save.onclick=async()=>{
+      if(busy||panel!==view||!isStudent(session))return;const rec=chosen(),value=sport.value;if(!rec||!value||save.disabled)return;
+      const label=rec.options.find(x=>x.value===value)?.label||value;
+      if(!confirm(`Request ${rec.season}: ${rec.currentLabel} → ${label} for coach approval?`))return;
+      busy=true;save.disabled=true;season.disabled=true;sport.disabled=true;setStatus('Submitting…');
+      try{const r=await window.globeAuthPost('studentSubmitSport',{season:rec.season,value,expectedCurrent:rec.currentValue});if(panel!==view)return;if(!r.ok)throw new Error(r.error||'Could not submit sport change.');sport.value='';setStatus('Submitted. Your official sport will not change until a coach approves it.','good');await history();}
+      catch(e){if(panel===view)setStatus(e.message||String(e),'error');}
+      finally{if(panel===view){busy=false;season.disabled=false;sport.disabled=false;updateSave();}}
+    };
+    try{const r=await window.globeAuthPost('studentSportContext');if(panel!==view)return;if(!r.ok)throw new Error(r.error||'Could not load official sports.');records=Array.isArray(r.seasons)?r.seasons:[];season.innerHTML=records.map(x=>`<option value="${esc(x.season)}">${esc(x.season)}</option>`).join('');season.disabled=false;renderSeason();}
+    catch(e){if(panel===view){current.textContent='Unavailable';setStatus(e.message||String(e),'error');}}
+    if(panel===view)await history();
+  }
 
   function open(){
     if(!isStudent(session))return;

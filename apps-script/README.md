@@ -34,3 +34,9 @@ It does **not** expose weight, exact GPA, notes, or the spreadsheet ID.
 The web app checks the live endpoint on page load, once per minute while open, and when the user returns to the tab. The endpoint caches for about 30 seconds to avoid unnecessary Sheet reads.
 
 If the endpoint is unavailable, the preview continues using its bundled snapshot and shows a `SNAPSHOT` badge instead of `LIVE SHEET`.
+
+## Sport change requests
+
+Students can request one official sport change per Fall, Winter or Spring season, including removal. Requests share the existing Web App Pending Scores sheet and require a coach/admin approval. The submitted and reviewed values are sport icons (or `__NONE__` for removal); column O stores the original sport while pending, preventing stale requests from overwriting a later change. Approved requests update only the season sport column (F–H) and use the existing score log. The existing spreadsheet formulas recalculate the bonus. No schema migration is required.
+
+Deploy the updated `Code.gs` to the existing web app before testing. Test with a real linked student and coach only after deployment; do not approve a test request unless the intended official sport change is authorized. Student sport history lists rejection notes; after a coach approves, refresh or sign in again to refresh the primary sport options. The available sports reflect the current school roster by gender and season; update `SPORT_CHOICES` if new offerings are added.
