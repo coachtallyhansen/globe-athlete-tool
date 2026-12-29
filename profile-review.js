@@ -17,7 +17,7 @@
   async function open(){
     if(!allowed())return;
     close();panel=document.createElement('dialog');panel.className='profileReview';panel.setAttribute('aria-label','Athlete Profile Review');
-    panel.innerHTML=`<header><h2>Athlete Profile Review</h2><button data-close>Close</button></header><p>Read-only checks. Current-year photos first, 2025–26 fallback. No automatic name guesses or score changes.</p><p><strong>Batch 1:</strong> review workflow implemented · browser testing pending · user testing pending. Photo candidates have not been published.</p><p data-state role="status">Loading review…</p><p data-private>Account links: not checked.</p><label>Find athlete <input type="search" placeholder="Search review by name"></label> <label>Issue <select><option value="">All athletes</option></select></label><p data-count></p><div data-list></div>`;
+    panel.innerHTML=`<header><h2>Athlete Profile Review</h2><button data-close>Close</button></header><p>Read-only checks. Current-year photos first, 2025–26 fallback. No automatic name guesses or score changes.</p><p data-state role="status">Loading review…</p><p data-private>Account links: not checked.</p><section data-scoring><p>Scoring audit: not checked.</p></section><label>Find athlete <input type="search" placeholder="Search review by name"></label> <label>Issue <select><option value="">All athletes</option></select></label><p data-count></p><div data-list></div>`;
     document.body.appendChild(panel);panel.showModal();panel.querySelector('[data-close]').onclick=close;panel.addEventListener('cancel',close);
     try{
       await loadScript('profile-review-core.js');await loadScript('athlete-data/photo-review-sources.js');
@@ -31,7 +31,18 @@
       try{privateResult=await window.globeAuthPost('coachProfileReview');if(!panel||!allowed())return;if(!privateResult.ok)throw new Error(privateResult.error||'Review endpoint unavailable');
         const target=panel.querySelector('[data-private]');target.textContent=`Account links: ${privateResult.accountsChecked} checked; ${privateResult.issues.length} issue(s). `;
         privateResult.issues.forEach(issue=>{const p=document.createElement('p');p.textContent=`Account row ${issue.row}: ${issue.type} — ${issue.athleteName||'(no athlete name)'}`;target.appendChild(p);});
-      }catch(e){if(panel)panel.querySelector('[data-private]').textContent='Account links: NOT CHECKED. The coach review service must be deployed before this check is available.';}
+        const audit=privateResult.scoreAudit,scoreTarget=panel.querySelector('[data-scoring]');
+        if(!audit?.ok){scoreTarget.textContent='Scoring audit: NOT CHECKED. The updated coach review service must be available.';}
+        else{
+          const heading=document.createElement('h3');heading.textContent='Scoring audit';scoreTarget.replaceChildren(heading);
+          const summary=document.createElement('p');summary.textContent=audit.athletesChecked+' athletes · '+audit.ratingCellsChecked+' rating cells checked';scoreTarget.appendChild(summary);
+          const labels={missingFormula:'Missing rating formulas',formulaMismatch:'Different rating formulas',invalidRating:'Invalid recorded ratings',missingWeight:'Missing bodyweight',academicReview:'Academic review',clubMismatch:'Weight club total issues',scaleIssue:'Scoring scale issues'};
+          const counts=document.createElement('p');counts.textContent=Object.entries(labels).map(([key,label])=>label+': '+(audit.counts[key]||0)).join(' · ');scoreTarget.appendChild(counts);
+          const details=document.createElement('details'),title=document.createElement('summary');title.textContent=audit.issues.length+' records need scoring review';details.appendChild(title);
+          audit.issues.forEach(issue=>{const p=document.createElement('p');p.textContent=issue.athleteName+' ('+issue.gender+(issue.row?', row '+issue.row:'')+'): '+issue.flags.join(' · ');details.appendChild(p);});
+          scoreTarget.appendChild(details);
+        }
+      }catch(e){if(panel){panel.querySelector('[data-private]').textContent='Account links: NOT CHECKED. The coach review service must be deployed before this check is available.';panel.querySelector('[data-scoring]').textContent='Scoring audit: NOT CHECKED.';}}
     }catch(e){if(panel)panel.querySelector('[data-state]').textContent=e.message;}
   }
   const style=document.createElement('style');style.textContent='.profileReview{color:#eee;background:#111;border:1px solid #444;border-radius:18px;width:min(960px,95vw);max-height:90vh;padding:22px}.profileReview::backdrop{background:#000b}.profileReview header{display:flex;justify-content:space-between;gap:12px;align-items:center}.profileReview h2{margin:0}.profileReview p{line-height:1.5;color:#bbb}.profileReview article{border-top:1px solid #444;padding:12px 0}.profileReview h3{margin:8px 0}.profileReview small{font-weight:400;color:#aaa}.profileReview a{color:#f5a34d}.reviewFlag{display:inline-block;border:1px solid #73512f;color:#ffc282;border-radius:6px;padding:3px 6px;margin:2px}.profileReview input{max-width:100%}@media(max-width:650px){.profileReview label{display:block;margin:10px 0}.profileReview{padding:14px}}';document.head.appendChild(style);
