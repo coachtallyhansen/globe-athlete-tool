@@ -67,7 +67,51 @@ function coachProfileReview_(ss){
     else{const p=String(row[4]||'').trim();if(p&&!matches[0].sports.includes(p))add('Saved primary sport not on roster');}
     if(values.filter((other,i)=>i>0&&norm(other[0])&&norm(other[0])===norm(row[0])).length>1)add('Duplicate account email');
   }
-  return{ok:true,accountsChecked:checked,issues,generatedAt:new Date().toISOString()};
+  let scoreAudit;try{scoreAudit=scoringAudit_(ss)}catch(err){scoreAudit={ok:false,error:msg_(err)}}
+  return{ok:true,accountsChecked:checked,issues,scoreAudit,generatedAt:new Date().toISOString()};
+}
+
+
+// Coach-only scoring audit. Returns issue labels and cell coordinates, never GPA,
+// bodyweight, individual raw scores, or account identifiers. No writes.
+function scoringAudit_(ss){
+  const issues=[], counts={missingFormula:0,formulaMismatch:0,invalidRating:0,missingWeight:0,academicReview:0,clubMismatch:0,scaleIssue:0};
+  let athletesChecked=0, ratingCellsChecked=0;
+  const cols=Object.keys(METRICS).flatMap(key=>METRICS[key].raws.map((raw,k)=>({raw,score:raw+1,metric:METRICS[key],label:METRICS[key].label+' / '+SEASONS[k]})));
+  const colName=n=>{let out='';for(n++;n;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out};
+  const norm=f=>String(f||'').replace(/\s+/g,'').toUpperCase();
+  SOURCE_SHEETS.forEach(s=>{
+    const sh=ss.getSheetByName(s.name);if(!sh)throw new Error('Missing sheet: '+s.name);
+    const range=sh.getDataRange(),v=range.getValues(),f=range.getFormulasR1C1();
+    const roster=[];for(let r=5;r<v.length;r++)if(String(v[r][0]||'').trim()&&VALID_YEARS.has(String(v[r][1]||'').trim()))roster.push(r);
+    const majority=new Map();
+    [COL.academics,...cols.map(t=>t.score)].forEach(c=>{
+      const freq=new Map();roster.forEach(r=>{const x=norm(f[r][c]);if(x)freq.set(x,(freq.get(x)||0)+1)});
+      const sorted=[...freq.entries()].sort((a,b)=>b[1]-a[1]);if(sorted.length)majority.set(c,sorted[0][0]);
+    });
+    const flag=(r,type,label)=>{counts[type]++;let issue=issues.find(x=>x.gender===s.gender&&x.row===r+1);if(!issue){issue={gender:s.gender,row:r+1,athleteName:String(v[r][0]||'').trim(),flags:[]};issues.push(issue)}issue.flags.push(label)};
+    for(const r of roster){
+      athletesChecked++;const row=v[r],ff=f[r];
+      for(const t of cols){
+        ratingCellsChecked++;const formula=norm(ff[t.score]),cell=colName(t.score)+(r+1);
+        if(!formula)flag(r,'missingFormula','Missing rating formula: '+t.label+' ('+cell+')');
+        else if(majority.has(t.score)&&formula!==majority.get(t.score))flag(r,'formulaMismatch','Rating formula differs from the column standard: '+t.label+' ('+cell+')');
+        if(validPerf_(row[t.raw],t.metric.timed)!==null){const n=score_(row[t.score]);if(n===null||!Number.isInteger(n)||n<1||n>5)flag(r,'invalidRating','Recorded test has no valid 1–5 rating: '+t.label+' ('+cell+')');}
+      }
+      const best=['bench','squat','dead','clean'].map(k=>bestMetric_(row,METRICS[k])).filter(Boolean);
+      if(best.length&&!(Number(row[4])>0))flag(r,'missingWeight','Bodyweight missing — strength ratings need review');
+      const academic=norm(ff[COL.academics]);
+      if(!academic)flag(r,'academicReview',typeof row[COL.gpa]==='number'?'Academic rating is not a formula':'Academic rating requires GPA review');
+      else if(majority.has(COL.academics)&&academic!==majority.get(COL.academics))flag(r,'academicReview','Academic formula differs from the column standard');
+      const expected=best.map(x=>x.value).sort((a,b)=>b-a).slice(0,3).reduce((sum,x)=>sum+x,0);
+      if(Math.abs((Number(row[COL.totalWeight])||0)-expected)>0.001||!ff[COL.totalWeight])flag(r,'clubMismatch','Weight club total does not match the best three recorded lifts');
+    }
+    if(s.gender==='Female'){
+      const header=v.findIndex((row,r)=>r>5&&String(row[COL.totalWeight]||'').trim().toUpperCase()==='WEIGHT');
+      if(header<0||v[header+8]?.[COL.totalWeight]!==182){counts.scaleIssue++;issues.push({gender:s.gender,row:header>=0?header+9:null,athleteName:'Scoring scale',flags:['Female highest bodyweight cutoff must be numeric 182']});}
+    }
+  });
+  return{ok:true,athletesChecked,ratingCellsChecked,counts,issues};
 }
 
 function metricTarget_(b){const key=String(b.metric||'').trim(),season=String(b.season||'').trim(),def=METRICS[key],si=SEASONS.indexOf(season);if(!def)throw new Error('Unknown metric.');if(si<0)throw new Error('Unknown season.');return{key,season,def,rawIndex:def.raws[si]}}
