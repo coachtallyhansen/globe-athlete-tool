@@ -60,6 +60,12 @@
    return result;
  }
  function combine(rows,roster,snapshot=false){
+   // Missing strength is unavailable, never a zero. Raw performances remain valid.
+   rows=rows.map(row=>{
+     if(row.rosterOnly||row.strength!=null)return row;
+     const lifts=Object.fromEntries(Object.entries(row.lifts||{}).map(([k,v])=>[k,{...v,score:null}]));
+     return {...row,strength:null,overall:null,lifts};
+   });
    if(!roster?.length)return rows.slice();
    rows=reviewedRows(rows,roster,snapshot);
    const result=rows.slice(),seen=new Set();
@@ -78,7 +84,8 @@
        result.push({id:a.id,athleteId:a.id,name:a.name,rosterOnly:true,
          year:['Fr','So','Jr','Sr'].includes(a.year)?a.year:'',
          gender:['Male','Female'].includes(a.gender)?a.gender:'',
-         sports:[...new Set(a.sports)],lifts:{},tests:{}});
+         sports:[...new Set(a.sports)],
+         lifts:{},tests:{}});
      }
    }
    return result;
