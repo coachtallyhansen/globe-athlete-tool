@@ -1,0 +1,19 @@
+.heroPhoto{aspect-ratio:10/7;max-width:680px;margin:16px auto 24px;border-radius:22px;overflow:hidden;position:relative;background:#101010;border:1px solid #292929;box-shadow:0 22px 55px rgba(0,0,0,.32);background-repeat:no-repeat}
+.heroPhoto .photoEmpty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#707070}
+.photoEmpty b{display:block;font-size:48px;color:#454545;letter-spacing:.04em}
+.photoEmpty small{display:block;margin-top:8px;letter-spacing:.12em;font-size:10px}
+.photoSport{position:absolute;right:14px;bottom:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:800;letter-spacing:.06em;color:#eee}
+@media(max-width:650px){.heroPhoto{width:100%}
+}
+
+.photoChoices {display:flex; justify-content:center; gap:8px; flex-wrap:wrap}
+.photoChoices:empty {display:none}
+.photoChoices button[aria-pressed=true] {background:var(--orange); color:#111; font-weight:800}
+#profile.rosterOnly .overall,#profile.rosterOnly .components,#profile.rosterOnly #sections,
+#board.directory .switch,#board.directory #rank,#board.directory .directoryNote {display:none}
+.viewBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.viewBar button{color:#ffad5a;font-weight:700;border:1px solid #895628;border-radius:10px;background:#24180d;padding:10px 14px;cursor:pointer}
+.directoryName{font:inherit;font-weight:700;cursor:pointer;color:var(--orange);background:none;padding:0;text-align:left;border:0}
+.directoryName:hover{text-decoration:underline}
+.directory td:last-child{color:#ccc;font-size:13px;white-space:normal}
+.directory td:first-child,.directory th:first-child{display:none}

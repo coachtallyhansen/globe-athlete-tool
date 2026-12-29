@@ -10,7 +10,7 @@
     const query=panel.querySelector('input').value.toLowerCase(),flag=panel.querySelector('select').value;
     const shown=rows.filter(r=>(!query||r.name.toLowerCase().includes(query))&&(!flag||r.flags.includes(flag)));
     panel.querySelector('[data-count]').textContent=`${shown.length} of ${rows.length} athletes · ${window.globeReviewDataSource||'Bundled snapshot — live sport assignments may be incomplete'}`;
-    panel.querySelector('[data-list]').innerHTML=shown.map(r=>`<article><h3><button data-profile="${esc(r.id)}">${esc(r.name)}</button> <small>${esc(r.year)} · ${esc(r.gender)}</small></h3><p>${r.flags.map(f=>`<span class="reviewFlag">${esc(f)}</span>`).join(' ')||'No issues detected by these checks.'}</p><p>Primary sport: ${esc(r.primary||'Not selected')} · Roster sports: ${esc(r.sports.join(', ')||'None listed')}</p>${r.missing.length?`<p>Missing tests: ${esc(r.missing.join(', '))}</p>`:''}${r.suspicious.length?`<p>Check recorded values/stars: ${esc(r.suspicious.join(', '))}</p>`:''}<details><summary>${r.candidates.length} photo candidate(s) · filename matches need crop review</summary>${r.candidates.map(f=>`<p><a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a> · ${esc(f.sport)} · ${esc(f.season)}</p>`).join('')||'<p>No exact filename match. Names with different spelling, punctuation, or nicknames require manual review.</p>'}</details></article>`).join('');
+    panel.querySelector('[data-list]').innerHTML=shown.map(r=>`<article><h3><button data-profile="${esc(r.id)}">${esc(r.name)}</button> <small>${esc(r.year)} · ${esc(r.gender)}</small></h3><p>${r.flags.map(f=>`<span class="reviewFlag">${esc(f)}</span>`).join(' ')||'No issues detected by these checks.'}</p><p>Primary sport: ${esc(r.primary||'Not selected')} · Roster sports: ${esc(r.sports.join(', ')||'None listed')}</p>${r.missing.length?`<p>Missing tests: ${esc(r.missing.join(', '))}</p>`:''}${r.suspicious.length?`<p>Check recorded values/stars: ${esc(r.suspicious.join(', '))}</p>`:''}${r.published.length?'<p>Published photos · '+esc(r.published.join(', '))+'</p>':''}<details><summary>${r.candidates.length} source filename matches</summary>${r.candidates.map(f=>`<p><a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a> · ${esc(f.sport)} · ${esc(f.season)}</p>`).join('')||'<p>No exact filename match. Names with different spelling, punctuation, or nicknames require manual review.</p>'}</details></article>`).join('');
     panel.querySelectorAll('article').forEach((article,i)=>{const leads=shown[i].nameCandidates;if(!leads.length)return;const d=document.createElement('details'),s=document.createElement('summary');s.textContent='Possible name mismatches — manual review only';d.appendChild(s);leads.forEach(f=>{const p=document.createElement('p'),a=document.createElement('a');a.href='https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/view';a.target='_blank';a.rel='noopener noreferrer';a.textContent=f.name+' · '+f.sport+' · '+f.season;p.appendChild(a);d.appendChild(p);});article.appendChild(d);});
     panel.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{const id=b.dataset.profile;close();window.openProfile(id);});
   }
@@ -23,6 +23,24 @@
       await loadScript('profile-review-core.js');await loadScript('athlete-data/photo-review-sources.js');
       if(!panel||!allowed())return;
       rows=window.GlobeProfileReview.audit(DATA.athletes,window.GLOBE_PHOTO_REVIEW_SOURCES.files,window.ATHLETE_PHOTOS||{},window.GLOBE_MAXPREPS_LINKS||{});
+      const names=new Set((window.GLOBE_ATHLETE_ROSTER||[]).map(a=>AthleteRoster.key(a.name)));
+      for(const row of rows){
+        const a=DATA.athletes.find(a=>a.id===row.id);
+        const approved=(window.GLOBE_APPROVED_PHOTOS||[]).filter(p=>p.id===a?.athleteId&&p.name===a.name&&p.year===a.year&&p.gender===a.gender);
+        row.published=approved.map(p=>p.sport);
+        if(approved.length){
+          const resolved=new Set(['Missing photo','Older photo only','Legacy photo year unverified','Photo crop pending review','Possible filename/name mismatch','Multiple photo matches']);
+          if(row.published.includes(row.primary))resolved.add('Missing primary sport photo');
+          row.flags=row.flags.filter(f=>!resolved.has(f));
+          row.nameCandidates=[];
+        }
+        if(a?.rosterOnly){
+          row.missing=[];
+          row.flags=approved.length?['Roster profile']:['Roster profile','Missing photo'];
+        }else if(!a?.athleteId&&names.size&&names.has(AthleteRoster.key(row.name))){
+          row.flags.push('Check roster identity before linking');
+        }
+      }
       const options=[...new Set(rows.flatMap(r=>r.flags))].sort();
       options.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;panel.querySelector('select').appendChild(o);});
       panel.querySelector('input').oninput=render;panel.querySelector('select').onchange=render;
@@ -49,4 +67,3 @@
   function onSession(e){session=e?.detail||window.globeCurrentSession||null;document.querySelector('[data-review-button]')?.remove();if(!allowed()){close();return;}const slot=document.getElementById('googleSignInSlot');if(!slot)return;const b=document.createElement('button');b.type='button';b.dataset.reviewButton='1';b.textContent='Profile Review';b.onclick=open;slot.appendChild(b);}
   window.addEventListener('globe-auth-session',onSession);onSession();
 })();
-

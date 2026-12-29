@@ -95,7 +95,10 @@
     if (!session || !session.athlete) return;
     const profile = document.getElementById('profile');
     if (!profile || profile.classList.contains('hide')) return;
-    if (currentAthleteId() !== session.athlete.id) return;
+    const id = currentAthleteId();
+    const owner = session.athlete;
+    const shown = window.AthleteRoster && typeof DATA !== 'undefined' && AthleteRoster.byId(DATA.athletes,id);
+    if (shown ? (shown.name !== owner.name || (shown.id !== owner.id && !shown.sourceIds?.includes(owner.id))) : id !== owner.id) return;
     const sportsHolder = document.getElementById('sports');
     if (!sportsHolder) return;
     const athlete = session.athlete;

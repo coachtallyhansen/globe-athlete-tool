@@ -30,7 +30,7 @@
   }
   function athletes(){
     const list=(typeof DATA!=='undefined' && DATA && Array.isArray(DATA.athletes)) ? DATA.athletes : [];
-    return list.slice().sort((a,b)=>{
+    return list.filter(a=>!a.rosterOnly).sort((a,b)=>{
       const ap=nameParts(a.name), bp=nameParts(b.name);
       return ap.last.localeCompare(bp.last)||ap.first.localeCompare(bp.first)||String(a.gender||'').localeCompare(String(b.gender||''));
     });

@@ -60,8 +60,8 @@
     if (typeof originalOpenProfile === 'function') {
       window.openProfile = function(id){
         originalOpenProfile(id);
-        const a = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.athletes)) ? DATA.athletes.find(x => x.id === id) : null;
-        if (a) { renderSportIcons(a); decorateSportBonusRows(a); }
+        const a = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.athletes)) ? DATA.athletes.find(x => x.id === id || x.athleteId === id) : null;
+        if (a && !a.rosterOnly && !a.athleteId) { renderSportIcons(a); decorateSportBonusRows(a); }
       };
     }
   }
@@ -69,10 +69,10 @@
   function refreshSportOptions(){
     if (!SPORT_FILTER_PREVIEW || !sportFilterEl || typeof DATA === 'undefined' || !DATA || !Array.isArray(DATA.athletes)) return;
     const genderEl = document.querySelector('input[name=gender]:checked');
-    const gender = genderEl ? genderEl.value : null;
+    const gender = genderEl && !document.getElementById('board').classList.contains('directory') ? genderEl.value : null;
     const selected = sportFilterEl.value || 'All';
     const available = new Set();
-    DATA.athletes.forEach(a => { if (!gender || a.gender === gender) (a.sports || []).forEach(s => available.add(s)); });
+    DATA.athletes.forEach(a => { if (!gender || a.gender === gender || a.rosterOnly) (a.sports || []).forEach(s => available.add(s)); });
     const ordered = SPORT_ORDER.filter(s => available.has(s));
     [...available].filter(s => !ordered.includes(s)).sort().forEach(s => ordered.push(s));
     sportFilterEl.innerHTML = '<option value="All">All Sports</option>' + ordered.map(name => {
@@ -103,6 +103,8 @@
     if (!filters || !year || typeof window.draw !== 'function') return;
     sportFilterInstalled = true;
     baseDraw = window.draw;
+    window.draw = sportFilteredDraw;
+    window.addEventListener('globe-directory',refreshSportOptions);
     sportFilterEl = document.createElement('select');
     sportFilterEl.id = 'sportFilter';
     sportFilterEl.title = 'Filter leaderboard by sport';
@@ -127,16 +129,18 @@
   function validPayload(p){ return !!(p && p.ok !== false && Array.isArray(p.athletes) && p.athletes.length); }
   function replaceAthletes(payload){
     if (typeof DATA === 'undefined' || !DATA || !Array.isArray(DATA.athletes)) return false;
-    const incoming = payload.athletes.map(normalizeAthleteSports);
+    const rows = payload.athletes.map(normalizeAthleteSports);
+    const incoming = window.AthleteRoster ? AthleteRoster.combine(rows,window.GLOBE_ATHLETE_ROSTER) : rows;
     DATA.athletes.splice(0, DATA.athletes.length, ...incoming);
     window.globeReviewDataSource='Live Sheet · '+String(payload.generatedAt||'timestamp unavailable');
     lastGeneratedAt = payload.generatedAt || null;
     const count = document.getElementById('athleteCount'); if (count) count.textContent = `${DATA.athletes.length} athletes loaded`;
     if (SPORT_FILTER_PREVIEW && sportFilterInstalled) { refreshSportOptions(); sportFilteredDraw(); } else if (typeof draw === 'function') draw();
     const profile = document.getElementById('profile');
-    if (profile && !profile.classList.contains('hide')) {
+    if (profile) {
       const id = new URLSearchParams(location.hash.replace(/^#/, '')).get('athlete');
-      if (id && DATA.athletes.some(a => a.id === id) && typeof window.openProfile === 'function') window.openProfile(id);
+      if (id && window.AthleteRoster?.byId(DATA.athletes,id) && typeof window.openProfile === 'function') window.openProfile(id);
+      else if (id && window.AthleteRoster?.validId(id)) window.showBoard();
     }
     return true;
   }
@@ -160,6 +164,7 @@
   }
   function loadConfigThenStart(){
     installSportUi(); installSportFilterPreview();
+    if(window.GLOBE_DIRECTORY_PREVIEW)return;
     const s = document.createElement('script'); s.src = `config.js?v=${Date.now()}`;
     s.onload = () => { sync(); timer = setInterval(sync, REFRESH_MS); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); };
     s.onerror = () => setBadge('snapshot', 'Could not load live-data configuration');

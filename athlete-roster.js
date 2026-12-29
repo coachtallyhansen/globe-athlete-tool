@@ -1,0 +1,88 @@
+// The school maintains the athlete list. A photo and a score row are optional.
+(function(root){
+ 'use strict';
+ const key=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}]/gu,'');
+ const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id);
+ const validName=name=>typeof name==='string'&&name.length<=100&&/^[\p{L}][\p{L}\p{M}’'. -]+ [\p{L}][\p{L}\p{M}’'. -]*$/u.test(name);
+ function filename(value){
+   const stem=String(value).normalize('NFC').replace(/\.(jpe?g|webp|png|heic)$/i,'')
+     .replace(/^\d{5}\s+/,'').trim();
+   const parts=stem.split(',').map(s=>s.trim());
+   if(parts.length>2||parts.some(s=>!s))return '';
+   const name=parts.reverse().join(' ').replace(/\s+/g,' ');
+   if(!validName(name)||/\b(edited|copy|photo|image|untitled|team|group|unknown|squad|img|dsc)\b/i.test(name))return '';
+   return name;
+ }
+ function link(row,a){
+   if(row.athleteId)return row.athleteId===a.id;
+   return !!a.rowId&&a.rowId===row.id&&key(a.name)===key(row.name)&&a.year===row.year&&a.gender===row.gender;
+ }
+ function byId(rows,id){
+   return id&&rows.find(a=>a.id===id||a.athleteId===id||a.sourceIds?.includes(id));
+ }
+ function bestResults(primary,other){
+   const merged={...primary,combined:true};
+   if(other.academics!=null&&(primary.academics==null||other.academics>primary.academics))
+     merged.gpaRange=other.gpaRange;
+   for(const k of ['academics','athleticism','strength','club1000']){
+     if(other[k]!=null&&(primary[k]==null||other[k]>primary[k]))merged[k]=other[k];
+   }
+   for(const group of ['tests','lifts']){
+     merged[group]={...primary[group]};
+     for(const [k,entry] of Object.entries(other[group]||{})){
+       const v=merged[group][k]?.value;
+       if(entry?.value!=null&&(v==null||(['dash','pro'].includes(k)?entry.value<v:entry.value>v)))
+         merged[group][k]=entry;
+     }
+   }
+   const parts=[merged.academics,merged.athleticism,merged.strength];
+   if(parts.every(Number.isFinite)&&Number.isFinite(merged.sportBonus))
+     merged.overall=parts.reduce((sum,n)=>sum+n,0)/3+merged.sportBonus;
+   return merged;
+ }
+ // Only consolidate reviewed pairs, with a separate check for the older bundled snapshot.
+ function reviewedRows(rows,roster,snapshot){
+   let result=rows.slice();
+   for(const [id,otherId,year,best] of [
+     ['female-102',snapshot?'female-120':'female-117','So',true],
+     ['male-157','male-222','So',false]
+   ]){
+     const a=roster.find(x=>x.rowId===id);
+     if(!a||!validId(a.id))continue;
+     const pair=result.filter(r=>r.name===a.name&&r.gender===a.gender);
+     if(pair.length!==2)continue;
+     const primary=pair.find(r=>r.id===(snapshot&&best?'female-107':id)&&r.year===a.year);
+     const other=pair.find(r=>r.id===otherId&&r.year===year);
+     if(!primary||!other||pair.some(r=>r.athleteId&&r.athleteId!==a.id))continue;
+     const combined=best?bestResults(primary,other):primary;
+     result=result.filter(r=>r!==other).map(r=>r===primary?{...combined,sourceIds:[other.id]}:r);
+   }
+   return result;
+ }
+ function combine(rows,roster,snapshot=false){
+   if(!roster?.length)return rows.slice();
+   rows=reviewedRows(rows,roster,snapshot);
+   const result=rows.slice(),seen=new Set();
+   for(const a of roster){
+     if(!validId(a.id)||!validName(a.name)||seen.has(a.id)||!Array.isArray(a.sports)||
+        !a.sports.every(s=>typeof s==='string'&&/^[a-z &-]{2,40}$/i.test(s)))continue;
+     seen.add(a.id);
+     const matches=rows.filter(r=>key(r.name)===key(a.name)||r.athleteId===a.id);
+     const verified=matches.filter(r=>link(r,a)||(snapshot&&a.rowId&&!r.athleteId&&
+       r.name===a.name&&r.year===a.year&&r.gender===a.gender));
+     if(verified.length===1&&(matches.length===1||verified[0].athleteId===a.id)){
+       const r=verified[0],i=rows.indexOf(r);
+       if(!result[i].athleteId||result[i].athleteId===a.id)
+         result[i]={...r,athleteId:a.id,scoredSports:r.scoredSports||r.sports||[],sports:[...new Set([...a.sports,...(r.sports||[])])]};
+     }else if(!matches.length){
+       result.push({id:a.id,athleteId:a.id,name:a.name,rosterOnly:true,
+         year:['Fr','So','Jr','Sr'].includes(a.year)?a.year:'',
+         gender:['Male','Female'].includes(a.gender)?a.gender:'',
+         sports:[...new Set(a.sports)],lifts:{},tests:{}});
+     }
+   }
+   return result;
+ }
+ const api={key,filename,validName,validId,byId,combine};
+ if(typeof module!=='undefined')module.exports=api;else root.AthleteRoster=api;
+})(globalThis);
