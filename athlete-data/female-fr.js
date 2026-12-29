@@ -3,7 +3,7 @@ window.ATHLETE_CHUNKS=window.ATHLETE_CHUNKS||[];window.ATHLETE_CHUNKS.push(...[[
 // Load live Sheet sync, login, coach entry, student submissions, coach approvals, and external profile links.
 window.addEventListener('DOMContentLoaded',()=>{
   const live=document.createElement('script');
-  live.src='live-data.js?v=8';
+  live.src='live-data.js?v=9';
   live.async=true;
   live.onload=()=>{
     const debug=document.createElement('script');
@@ -11,7 +11,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     debug.async=true;
     debug.onload=()=>{
       const auth=document.createElement('script');
-      auth.src='auth.js?v=6';
+      auth.src='auth.js?v=7';
       auth.async=true;
       auth.onload=()=>{
         [

@@ -1,4 +1,4 @@
-// Student Google sign-in + primary sport picker for preview and permanent site.
+// Student Google sign-in for preview and permanent site.
 (function(){
   const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if (!['index.html','v10-preview.html'].includes(page)) return;
@@ -10,11 +10,6 @@
   let authUi = null;
   let messageEl = null;
   let signInSlot = null;
-  let chooser = null;
-  let openProfileBase = null;
-
-  const esc = value => String(value == null ? '' : value)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
   function endpoint(){ return String(window.ATHLETE_DATA_URL || '').trim(); }
   function clientId(){ return String(window.GOOGLE_CLIENT_ID || '').trim(); }
@@ -29,13 +24,6 @@
       .authAction{cursor:pointer}.authAction:hover{border-color:#666}.authAction.primary{border-color:#6c451d;background:#24180d;color:#f2a34a}
       .authMessage{font:600 11px/1.35 Inter,Arial,sans-serif;color:#aaa;max-width:320px;text-align:right}
       .authMessage.error{color:#ff8f8f}.authMessage.good{color:#8cf0aa}
-      .primaryChooser{margin:12px 0 4px;padding:14px 16px;border:1px solid #323232;border-radius:14px;background:#111}
-      .primaryChooserHead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
-      .primaryChooserHead b{font-size:13px}.primaryChooserHead span{color:#888;font-size:11px}
-      .primaryOptions{display:flex;gap:8px;flex-wrap:wrap}
-      .primarySportBtn{border:1px solid #3d3d3d;background:#171717;color:#eee;border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:800}
-      .primarySportBtn.selected{background:#f28c28;color:#111;border-color:#f28c28}
-      .primarySportBtn:disabled{opacity:.55;cursor:wait}
       @media(max-width:650px){.brand{align-items:flex-start}.authUi{width:100%;margin-left:0;justify-content:flex-start}.authMessage{text-align:left;max-width:none;width:100%}}
     `;
     document.head.appendChild(style);
@@ -81,60 +69,6 @@
     window.dispatchEvent(new CustomEvent('globe-auth-session', { detail: session }));
   }
 
-  function currentAthleteId(){
-    return new URLSearchParams(location.hash.replace(/^#/, '')).get('athlete');
-  }
-
-  function athleteNameForIcon(icon, athlete){
-    const i = (athlete.sports || []).indexOf(icon);
-    return i >= 0 && athlete.sportNames && athlete.sportNames[i] ? athlete.sportNames[i] : icon;
-  }
-
-  function renderChooser(){
-    if (chooser) { chooser.remove(); chooser = null; }
-    if (!session || !session.athlete) return;
-    const profile = document.getElementById('profile');
-    if (!profile || profile.classList.contains('hide')) return;
-    const id = currentAthleteId();
-    const owner = session.athlete;
-    const shown = window.AthleteRoster && typeof DATA !== 'undefined' && AthleteRoster.byId(DATA.athletes,id);
-    if (shown ? (shown.name !== owner.name || (shown.id !== owner.id && !shown.sourceIds?.includes(owner.id))) : id !== owner.id) return;
-    const sportsHolder = document.getElementById('sports');
-    if (!sportsHolder) return;
-    const athlete = session.athlete;
-    chooser = document.createElement('div');
-    chooser.className = 'primaryChooser';
-    const selected = athlete.primarySportIcon || '';
-    chooser.innerHTML = `
-      <div class="primaryChooserHead"><b>Choose Primary Sport</b><span>This controls your main profile photo.</span></div>
-      <div class="primaryOptions">${(athlete.sports || []).map(icon => {
-        const name = athleteNameForIcon(icon, athlete);
-        const isSelected = icon === selected;
-        return `<button type="button" class="primarySportBtn${isSelected ? ' selected' : ''}" data-sport="${esc(icon)}">${esc(icon)} ${esc(name)}</button>`;
-      }).join('')}</div>`;
-    sportsHolder.insertAdjacentElement('afterend', chooser);
-    chooser.querySelectorAll('.primarySportBtn').forEach(button => button.addEventListener('click', () => choosePrimary(button.dataset.sport)));
-  }
-
-  async function choosePrimary(sport){
-    if (!session || !session.athlete || !sport) return;
-    const buttons = chooser ? chooser.querySelectorAll('.primarySportBtn') : [];
-    buttons.forEach(b => b.disabled = true);
-    setMessage('Saving primary sport…');
-    try {
-      const result = await post('setPrimarySport', { sport });
-      if (!result.ok) throw new Error(result.error || 'Could not save primary sport.');
-      session.athlete = result.athlete || session.athlete;
-      renderSignedIn();
-      renderChooser();
-      setMessage(`Primary sport saved: ${result.primarySport || athleteNameForIcon(sport, session.athlete)}`, 'good');
-      window.dispatchEvent(new CustomEvent('globe-primary-sport-changed', { detail: result }));
-    } catch (err) {
-      setMessage(err.message || String(err), 'error');
-      buttons.forEach(b => b.disabled = false);
-    }
-  }
-
   function renderSignedIn(){
     if (!authUi || !session) return;
     signInSlot.innerHTML = '';
@@ -150,7 +84,6 @@
       myProfile.textContent = 'My Profile';
       myProfile.addEventListener('click', () => {
         if (typeof window.openProfile === 'function') window.openProfile(athlete.id);
-        renderChooser();
       });
       signInSlot.appendChild(myProfile);
     }
@@ -169,7 +102,6 @@
     idToken = '';
     sessionStorage.removeItem(TOKEN_KEY);
     if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
-    if (chooser) { chooser.remove(); chooser = null; }
     publishSession();
     renderGoogleButton();
     setMessage('Signed out.');
@@ -187,7 +119,6 @@
       renderSignedIn();
       if (session.athlete && typeof window.openProfile === 'function') {
         window.openProfile(session.athlete.id);
-        renderChooser();
       }
     } catch (err) {
       session = null;
@@ -248,7 +179,6 @@
       if (!result.ok) throw new Error(result.error || 'Session expired.');
       session = result;
       renderSignedIn();
-      renderChooser();
     } catch (err) {
       sessionStorage.removeItem(TOKEN_KEY);
       idToken = '';
@@ -258,18 +188,12 @@
     }
   }
 
-  function hookProfile(){
-    if (openProfileBase || typeof window.openProfile !== 'function') return;
-    openProfileBase = window.openProfile;
-    window.openProfile = function(id){ openProfileBase(id); setTimeout(renderChooser, 0); };
-  }
-
   function waitForConfig(tries){
     if (typeof window.GOOGLE_CLIENT_ID !== 'undefined' && endpoint()) { loadGoogleIdentity(); return; }
     if (tries <= 0) { loadGoogleIdentity(); return; }
     setTimeout(() => waitForConfig(tries - 1), 100);
   }
 
-  function start(){ injectStyles(); if (!buildAuthUi()) return; hookProfile(); waitForConfig(40); }
+  function start(){ injectStyles(); if (!buildAuthUi()) return; waitForConfig(40); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true}); else start();
 })();

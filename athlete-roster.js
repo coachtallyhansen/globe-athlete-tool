@@ -4,6 +4,22 @@
  const key=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}]/gu,'');
  const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id);
  const validName=name=>typeof name==='string'&&name.length<=100&&/^[\p{L}][\p{L}\p{M}’'. -]+ [\p{L}][\p{L}\p{M}’'. -]*$/u.test(name);
+ // A photo is a viewing option. Only chart entries or the standalone
+ // roster supply participation. Keep repeated seasons for the bonus.
+ const sportIcons={
+   Football:'🏈',Volleyball:'🏐','Cross Country':'🏃',Swim:'🏊',Cheer:'📣',Esports:'🎮',
+   Basketball:'🏀',Wrestling:'🤼',Soccer:'⚽',Pom:'💃',Baseball:'⚾',Softball:'🥎',
+   'Track & Field':'👟',Tennis:'🎾',Golf:'⛳'
+ };
+ const sportsByIcon=new Map(Object.entries(sportIcons).map(([name,icon])=>[icon,name]));
+ function sportNames(values){
+   if(!Array.isArray(values))return [];
+   return values.map(value=>{
+     const s=String(value||'').trim().replace(/[\uFE0E\uFE0F]/g,'');
+     if(s==='🏃‍♂'||s==='🏃‍♀')return 'Cross Country';
+     return sportsByIcon.get(s)||(Object.hasOwn(sportIcons,s)?s:'');
+   }).filter(Boolean).slice(0,3);
+ }
  function filename(value){
    const stem=String(value).normalize('NFC').replace(/\.(jpe?g|webp|png|heic)$/i,'')
      .replace(/^\d{5}\s+/,'').trim();
@@ -62,6 +78,10 @@
  function combine(rows,roster,snapshot=false){
    // Missing strength is unavailable, never a zero. Raw performances remain valid.
    rows=rows.map(row=>{
+     if(Array.isArray(row.sports)){
+       const seasons=sportNames(row.scoredSports||row.sports);
+       row={...row,sports:[...new Set(seasons)],scoredSports:seasons};
+     }
      if(row.rosterOnly||row.strength!=null)return row;
      const lifts=Object.fromEntries(Object.entries(row.lifts||{}).map(([k,v])=>[k,{...v,score:null}]));
      return {...row,strength:null,overall:null,lifts};
@@ -79,17 +99,17 @@
      if(verified.length===1&&(matches.length===1||verified[0].athleteId===a.id)){
        const r=verified[0],i=rows.indexOf(r);
        if(!result[i].athleteId||result[i].athleteId===a.id)
-         result[i]={...r,athleteId:a.id,scoredSports:r.scoredSports||r.sports||[],sports:[...new Set([...a.sports,...(r.sports||[])])]};
+         result[i]={...r,athleteId:a.id};
      }else if(!matches.length){
        result.push({id:a.id,athleteId:a.id,name:a.name,rosterOnly:true,
          year:['Fr','So','Jr','Sr'].includes(a.year)?a.year:'',
          gender:['Male','Female'].includes(a.gender)?a.gender:'',
-         sports:[...new Set(a.sports)],
+         sports:[...new Set(sportNames(a.sports))],
          lifts:{},tests:{}});
      }
    }
    return result;
  }
- const api={key,filename,validName,validId,byId,combine};
+ const api={sportIcons,sportNames,key,filename,validName,validId,byId,combine};
  if(typeof module!=='undefined')module.exports=api;else root.AthleteRoster=api;
 })(globalThis);

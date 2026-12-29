@@ -6,64 +6,15 @@
   let timer = null;
   let syncing = false;
   let lastGeneratedAt = null;
-  let sportUiInstalled = false;
+
   let sportFilterInstalled = false;
   let sportFilterEl = null;
   let baseDraw = null;
 
-  const SPORT_MAP = {
-    '🏈': 'Football','🏐': 'Volleyball','🏃': 'Cross Country','🏊': 'Swim','📣': 'Cheer','🎮': 'Esports',
-    '🏀': 'Basketball','🤼': 'Wrestling','⚽': 'Soccer','💃': 'Pom','⚾': 'Baseball','🥎': 'Softball',
-    '👟': 'Track & Field','🎾': 'Tennis','⛳': 'Golf'
-  };
-  const SPORT_ORDER = [...new Set(Object.values(SPORT_MAP))];
-
-  function sportName(icon){ return SPORT_MAP[String(icon || '').trim()] || String(icon || '').trim(); }
-  function sportIcon(name){ const hit = Object.entries(SPORT_MAP).find(([,label]) => label === name); return hit ? hit[0] : ''; }
-  function normalizeAthleteSports(a){
-    const raw = Array.isArray(a.sports) ? a.sports.map(x => String(x || '').trim()).filter(icon => !!SPORT_MAP[icon]) : [];
-    a.sportIcons = raw.slice();
-    a.sports = raw.map(sportName);
-    return a;
-  }
+  const SPORT_ORDER = Object.keys(AthleteRoster.sportIcons);
+  const sportIcon = name => AthleteRoster.sportIcons[name] || '';
   function escapeHtml(value){
     return String(value == null ? '' : value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
-  }
-
-  function renderSportIcons(a){
-    const holder = document.getElementById('sports');
-    if (!holder) return;
-    const icons = Array.isArray(a && a.sportIcons) ? a.sportIcons : [];
-    const names = Array.isArray(a && a.sports) ? a.sports : [];
-    holder.innerHTML = icons.map((icon, i) => `<span class="sportEmoji" title="${escapeHtml(names[i] || sportName(icon))}" aria-label="${escapeHtml(names[i] || sportName(icon))}">${escapeHtml(icon)}</span>`).join('');
-  }
-
-  function decorateSportBonusRows(a){
-    if (!SPORT_FILTER_PREVIEW) return;
-    const rows = document.querySelectorAll('.bonusSec .metric');
-    const names = Array.isArray(a && a.sports) ? a.sports : [];
-    const icons = Array.isArray(a && a.sportIcons) ? a.sportIcons : [];
-    rows.forEach((row, i) => {
-      const first = row.querySelector('span');
-      if (!first || !names[i]) return;
-      first.textContent = `${icons[i] ? icons[i] + ' ' : ''}${names[i]}`;
-    });
-  }
-
-  function installSportUi(){
-    if (sportUiInstalled) return;
-    sportUiInstalled = true;
-    const css = document.createElement('style');
-    css.textContent = `.sports{align-items:center}.sportEmoji{width:42px;height:42px;border-radius:50%;border:1px solid #414141;background:#151515;display:inline-grid;place-items:center;font-size:23px;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.18)}@media(max-width:650px){.sportEmoji{width:38px;height:38px;font-size:21px}}`;
-    document.head.appendChild(css);
-    const originalOpenProfile = window.openProfile;
-    if (typeof originalOpenProfile === 'function') {
-      window.openProfile = function(id){
-        originalOpenProfile(id);
-        const a = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.athletes)) ? DATA.athletes.find(x => x.id === id || x.athleteId === id) : null;
-        if (a && !a.rosterOnly && !a.athleteId) { renderSportIcons(a); decorateSportBonusRows(a); }
-      };
-    }
   }
 
   function refreshSportOptions(){
@@ -129,7 +80,7 @@
   function validPayload(p){ return !!(p && p.ok !== false && Array.isArray(p.athletes) && p.athletes.length); }
   function replaceAthletes(payload){
     if (typeof DATA === 'undefined' || !DATA || !Array.isArray(DATA.athletes)) return false;
-    const rows = payload.athletes.map(normalizeAthleteSports);
+    const rows = payload.athletes;
     const incoming = window.AthleteRoster ? AthleteRoster.combine(rows,window.GLOBE_ATHLETE_ROSTER) : rows;
     DATA.athletes.splice(0, DATA.athletes.length, ...incoming);
     window.globeReviewDataSource='Live Sheet · '+String(payload.generatedAt||'timestamp unavailable');
@@ -163,7 +114,7 @@
     finally { syncing = false; }
   }
   function loadConfigThenStart(){
-    installSportUi(); installSportFilterPreview();
+    installSportFilterPreview();
     if(window.GLOBE_DIRECTORY_PREVIEW)return;
     const s = document.createElement('script'); s.src = `config.js?v=${Date.now()}`;
     s.onload = () => { sync(); timer = setInterval(sync, REFRESH_MS); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); };

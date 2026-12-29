@@ -110,18 +110,6 @@
     }
     const open = root.openProfile;
     root.openProfile = id => { open(id); render(); };
-    root.addEventListener('globe-primary-sport-changed', e => {
-      const saved = e.detail?.athlete;
-      if (!saved) return;
-      const athlete = root.AthleteRoster.byId(DATA.athletes,saved.id);
-      if (!athlete || athlete.name !== saved.name) return;
-      athlete.primarySport = saved.primarySport;
-      athlete.primarySportIcon = saved.primarySportIcon;
-      if (new URLSearchParams(location.hash.slice(1)).get('athlete') === (athlete.athleteId||saved.id)) {
-        selected = null;
-        render();
-      }
-    });
     const load = async url => {
       const response = await fetch(url);
       if (!response.ok) throw Error('Photo asset unavailable');
