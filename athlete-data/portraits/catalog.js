@@ -1407,7 +1407,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "f2804dd3b1bcfcf999db6108214efb3d.webp"
+    "file": "f2804dd3b1bcfcf999db6108214efb3d.webp",
+    "position": "center top"
   },
   {
     "id": "b6d9c82c-6e3b-4afa-999e-d48bab4d49f6",
@@ -1416,7 +1417,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "74879293e37032398625cc998963bc31.webp"
+    "file": "74879293e37032398625cc998963bc31.webp",
+    "position": "center top"
   },
   {
     "id": "89cbe4de-563a-4440-b0d0-7e86fd7fd8e9",
@@ -1425,7 +1427,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "cf0a3391712b42d208489ef35d92b41a.webp"
+    "file": "cf0a3391712b42d208489ef35d92b41a.webp",
+    "position": "center top"
   },
   {
     "id": "9ac92468-f7f1-4a7f-860c-a3300e9a291e",
@@ -1434,7 +1437,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "4ed6c0020f67e047e16f09e7588a0321.webp"
+    "file": "4ed6c0020f67e047e16f09e7588a0321.webp",
+    "position": "center top"
   },
   {
     "id": "4bc9add1-4b33-4bb1-a43c-29d6bdae5fd9",
@@ -1443,7 +1447,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "42966a95598be4d6b174a24ed1b14d31.webp"
+    "file": "42966a95598be4d6b174a24ed1b14d31.webp",
+    "position": "center top"
   },
   {
     "id": "5008fea7-a59a-407e-a463-7599bda7242e",
@@ -1452,7 +1457,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "544f9eb8f876a49b78200b42c8078e87.webp"
+    "file": "544f9eb8f876a49b78200b42c8078e87.webp",
+    "position": "center top"
   },
   {
     "id": "23b4f8b1-03f0-4af9-8db8-d8e84013bcbc",
@@ -1461,7 +1467,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "4e75aab2e7036dcfbac27d348a522f44.webp"
+    "file": "4e75aab2e7036dcfbac27d348a522f44.webp",
+    "position": "center top"
   },
   {
     "id": "d8964636-1035-40e8-badd-d66347e72b69",
@@ -1470,7 +1477,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "895f9049caae1bedf57b816e3baf3768.webp"
+    "file": "895f9049caae1bedf57b816e3baf3768.webp",
+    "position": "center top"
   },
   {
     "id": "52fd88ad-55fe-4243-ba39-cc1cc9fd86e2",
@@ -1479,7 +1487,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "0d0179e5b85d1ffc6bc602260577ee4e.webp"
+    "file": "0d0179e5b85d1ffc6bc602260577ee4e.webp",
+    "position": "center top"
   },
   {
     "id": "cef283db-06b8-434d-b58c-fbbed76b2baf",
@@ -1488,7 +1497,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "9375b6768a11cc7517cad3c66f009b16.webp"
+    "file": "9375b6768a11cc7517cad3c66f009b16.webp",
+    "position": "center top"
   },
   {
     "id": "43bab428-adf1-41e6-aef3-ae22f64b5d65",
@@ -1497,7 +1507,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "12e0108b080ae036a380db91dddd90b5.webp"
+    "file": "12e0108b080ae036a380db91dddd90b5.webp",
+    "position": "center top"
   },
   {
     "id": "4b9fd3c3-4171-4fee-a4fb-9abd0f82df8b",
@@ -1506,7 +1517,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "1ecb34216dc32b750fcc63e30daac7ff.webp"
+    "file": "1ecb34216dc32b750fcc63e30daac7ff.webp",
+    "position": "center top"
   },
   {
     "id": "c01455da-3e4a-495f-9501-23e20dd6c929",
@@ -1515,7 +1527,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "b64922b0cbb658d6cf8bb816d11f109a.webp"
+    "file": "b64922b0cbb658d6cf8bb816d11f109a.webp",
+    "position": "center top"
   },
   {
     "id": "301e8d8b-75fd-4f22-934e-98bf1de1281e",
@@ -1524,7 +1537,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Wrestling",
     "sourceYear": 2026,
-    "file": "8dacc06ebe5328c3de75e5398c102f5a.webp"
+    "file": "8dacc06ebe5328c3de75e5398c102f5a.webp",
+    "position": "center top"
   },
   {
     "id": "deffe6eb-1775-4cd0-b112-006704decb61",
@@ -1533,7 +1547,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "da888b31de87314f2912bba6fbae93eb.webp"
+    "file": "da888b31de87314f2912bba6fbae93eb.webp",
+    "position": "center top"
   },
   {
     "id": "578a5a03-f19c-4249-bfbd-ff45769f8028",
@@ -1542,7 +1557,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "5719e8ff06d334affff717860cb3c327.webp"
+    "file": "5719e8ff06d334affff717860cb3c327.webp",
+    "position": "center top"
   },
   {
     "id": "827c9b30-9ed3-4377-afb3-29e68a9b4e2b",
@@ -1551,7 +1567,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Cross Country",
     "sourceYear": 2026,
-    "file": "ee0b497a5ad377b527b928c00d65ba21.webp"
+    "file": "ee0b497a5ad377b527b928c00d65ba21.webp",
+    "position": "center top"
   },
   {
     "id": "cc695870-87aa-4efd-93fe-723c92125ce2",
@@ -1560,7 +1577,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "fe3aa771cdb97a86de6d261638533d7b.webp"
+    "file": "fe3aa771cdb97a86de6d261638533d7b.webp",
+    "position": "center top"
   },
   {
     "id": "e2bcef56-d884-454e-a908-1f1eff95b66d",
@@ -1569,7 +1587,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "c43012e41ee65e463de51ab73a14aa66.webp"
+    "file": "c43012e41ee65e463de51ab73a14aa66.webp",
+    "position": "center top"
   },
   {
     "id": "97571299-0ffc-4095-9dea-6dd4f1b9ca87",
@@ -1578,7 +1597,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "c7a1cd7d22a88176827fa1dee8db1849.webp"
+    "file": "c7a1cd7d22a88176827fa1dee8db1849.webp",
+    "position": "center top"
   },
   {
     "id": "1a9a2edc-f134-4dc5-9fc5-f738efb87a18",
@@ -1587,7 +1607,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Swim",
     "sourceYear": 2026,
-    "file": "0e0888cff2e477ddcb2ab59909d6ab3a.webp"
+    "file": "0e0888cff2e477ddcb2ab59909d6ab3a.webp",
+    "position": "center top"
   },
   {
     "id": "fd30fc6a-57c0-48bf-a040-b97fe3f813c2",
@@ -1596,7 +1617,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "23ec805a7cc64f964294f122a45c6dcf.webp"
+    "file": "23ec805a7cc64f964294f122a45c6dcf.webp",
+    "position": "center top"
   },
   {
     "id": "afb81889-7e1c-4301-8a25-ef125d9f122f",
@@ -1605,7 +1627,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Volleyball",
     "sourceYear": 2026,
-    "file": "d5df3d6591f9713875965d3f76e62589.webp"
+    "file": "d5df3d6591f9713875965d3f76e62589.webp",
+    "position": "center top"
   },
   {
     "id": "7eb0dca8-45e0-4f2a-99b5-49b7f576d068",
@@ -1614,7 +1637,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Swim",
     "sourceYear": 2026,
-    "file": "97e0f2b6b966ffdb7851ea3943680dff.webp"
+    "file": "97e0f2b6b966ffdb7851ea3943680dff.webp",
+    "position": "center top"
   },
   {
     "id": "64fd5d4c-d207-46af-b2a4-136138e8008b",
@@ -1623,7 +1647,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Volleyball",
     "sourceYear": 2026,
-    "file": "d619f68276967028c8001dd43abe144f.webp"
+    "file": "d619f68276967028c8001dd43abe144f.webp",
+    "position": "center top"
   },
   {
     "id": "c687ee3c-d3e7-4ab7-bb3e-c63bc28d209b",
@@ -1632,7 +1657,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2026,
-    "file": "a0953c6e2ce512093be7834f579f45d0.webp"
+    "file": "a0953c6e2ce512093be7834f579f45d0.webp",
+    "position": "center top"
   },
   {
     "id": "17d5ad25-defc-4cae-8077-3591190f6fd0",
@@ -1641,7 +1667,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2026,
-    "file": "9a933606db642ea55ecf568437fdbc74.webp"
+    "file": "9a933606db642ea55ecf568437fdbc74.webp",
+    "position": "center top"
   },
   {
     "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
@@ -1650,7 +1677,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Swim",
     "sourceYear": 2026,
-    "file": "41eddc65feffd6988b13cf10704c3e62.webp"
+    "file": "41eddc65feffd6988b13cf10704c3e62.webp",
+    "position": "center top"
   },
   {
     "id": "7a03c40e-d0d7-4bfa-8848-a0511c51aed2",
@@ -1659,7 +1687,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "3811ae08627616a2d65b705decf01616.webp"
+    "file": "3811ae08627616a2d65b705decf01616.webp",
+    "position": "center top"
   },
   {
     "id": "0aaad93f-4aee-4101-8cef-bd63959e9da5",
@@ -1668,7 +1697,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "763ca5a41639e29195d46fb43f4517e3.webp"
+    "file": "763ca5a41639e29195d46fb43f4517e3.webp",
+    "position": "center top"
   },
   {
     "id": "a0c87a56-23f3-4ef2-b244-6867dcd86249",
@@ -1677,7 +1707,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "36e3e7cf7c873fc3b15e4dfdb3af8c85.webp"
+    "file": "36e3e7cf7c873fc3b15e4dfdb3af8c85.webp",
+    "position": "center top"
   },
   {
     "id": "c842325d-ddf3-4751-b43f-e41ee49127c1",
@@ -1686,7 +1717,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2026,
-    "file": "5d94895fdc9466bdcb1ec6a35dd94a2e.webp"
+    "file": "5d94895fdc9466bdcb1ec6a35dd94a2e.webp",
+    "position": "center top"
   },
   {
     "id": "97571299-0ffc-4095-9dea-6dd4f1b9ca87",
@@ -1695,7 +1727,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2026,
-    "file": "6718c38d06685739981d7465aceb8054.webp"
+    "file": "6718c38d06685739981d7465aceb8054.webp",
+    "position": "center top"
   },
   {
     "id": "2e02d803-dcb5-43e0-8176-0c75d6555cd5",
@@ -1704,7 +1737,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "f9276f51d81e25830996c1606ee4626d.webp"
+    "file": "f9276f51d81e25830996c1606ee4626d.webp",
+    "position": "center top"
   },
   {
     "id": "a2a87787-270e-4634-9a01-3dcb14a69c08",
@@ -1713,7 +1747,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "30f5526ef5116d00050a440c70a5799c.webp"
+    "file": "30f5526ef5116d00050a440c70a5799c.webp",
+    "position": "center top"
   },
   {
     "id": "9f33a96b-283f-4390-8b25-33dc5c35e1eb",
@@ -1722,7 +1757,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "f6e47aba4c65c14b9cb5e7050709ac60.webp"
+    "file": "f6e47aba4c65c14b9cb5e7050709ac60.webp",
+    "position": "center top"
   },
   {
     "id": "578a5a03-f19c-4249-bfbd-ff45769f8028",
@@ -1731,7 +1767,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2026,
-    "file": "2e87260ffedf3e715b166ba18886d73e.webp"
+    "file": "2e87260ffedf3e715b166ba18886d73e.webp",
+    "position": "center top"
   },
   {
     "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
@@ -1740,7 +1777,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "5d24bc994b78b6b788b002f3db0a1df4.webp"
+    "file": "5d24bc994b78b6b788b002f3db0a1df4.webp",
+    "position": "center top"
   },
   {
     "id": "8c9a91f3-2111-499c-82f5-f5f776874fd7",
@@ -1749,7 +1787,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "5ab2823f630d80be4e6e83012c88aa72.webp"
+    "file": "5ab2823f630d80be4e6e83012c88aa72.webp",
+    "position": "center top"
   },
   {
     "id": "2ef0874e-8bcc-4827-b035-5ad59a2b96d0",
@@ -1758,7 +1797,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "3853031c222ace2bfa9106d2d011e432.webp"
+    "file": "3853031c222ace2bfa9106d2d011e432.webp",
+    "position": "center top"
   },
   {
     "id": "c73445b4-7f6c-4126-97d5-d67fdd059fbb",
@@ -1767,7 +1807,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "66adb68bc8ce96fc15ae3c00fd74c658.webp"
+    "file": "66adb68bc8ce96fc15ae3c00fd74c658.webp",
+    "position": "center top"
   },
   {
     "id": "ac1fd659-eeda-4192-87fc-1eb5c3eea2f6",
@@ -1776,7 +1817,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "2af84681dad0b91540fa47bd3e6d89b5.webp"
+    "file": "2af84681dad0b91540fa47bd3e6d89b5.webp",
+    "position": "center top"
   },
   {
     "id": "942f680d-00ac-4afb-85d2-7a2c160b1d7c",
@@ -1785,7 +1827,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "14d3efd539fa30a082538ffa2a9991f8.webp"
+    "file": "14d3efd539fa30a082538ffa2a9991f8.webp",
+    "position": "center top"
   },
   {
     "id": "f8c5fd6f-07d0-4efe-a4dd-1b1a0b47abb3",
@@ -1794,7 +1837,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "dcb4e279c3e08adff6f721cffd0d6a64.webp"
+    "file": "dcb4e279c3e08adff6f721cffd0d6a64.webp",
+    "position": "center top"
   },
   {
     "id": "5c7c4454-f0d8-4e4a-853a-27c0418d6663",
@@ -1803,7 +1847,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "89a5ffe81197e658a8f2b68208f2032a.webp"
+    "file": "89a5ffe81197e658a8f2b68208f2032a.webp",
+    "position": "center top"
   },
   {
     "id": "f45760de-866d-48d1-8aa1-ae8bfe368e8b",
@@ -1812,7 +1857,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "aaa0d5ee5dcdc47865229a0b66af4afb.webp"
+    "file": "aaa0d5ee5dcdc47865229a0b66af4afb.webp",
+    "position": "center top"
   },
   {
     "id": "6b273cdc-a819-4dc4-8561-16339c559162",
@@ -1821,7 +1867,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "71331c53b47be4dda3eddbfc7001a926.webp"
+    "file": "71331c53b47be4dda3eddbfc7001a926.webp",
+    "position": "center top"
   },
   {
     "id": "e89d3170-1bee-4253-ac2a-efa010c292d7",
@@ -1830,7 +1877,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "101ae0ed944ffaaba8ccd289d246e537.webp"
+    "file": "101ae0ed944ffaaba8ccd289d246e537.webp",
+    "position": "center top"
   },
   {
     "id": "928c54ad-613f-48d4-98b5-44ee90160eb0",
@@ -1839,7 +1887,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "6d28c6e969f79acaf34f9319b0668f8f.webp"
+    "file": "6d28c6e969f79acaf34f9319b0668f8f.webp",
+    "position": "center top"
   },
   {
     "id": "2fe3ce04-389a-4d52-a695-c58f842f52a3",
@@ -1848,7 +1897,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2025,
-    "file": "2816b1862eefee0e67c640714f5f28bb.webp"
+    "file": "2816b1862eefee0e67c640714f5f28bb.webp",
+    "position": "center top"
   },
   {
     "id": "229377c0-e415-43bd-ae84-efaf5a4025c8",
@@ -1857,7 +1907,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "492fe4aa04892e522e3b7a5858fbc434.webp"
+    "file": "492fe4aa04892e522e3b7a5858fbc434.webp",
+    "position": "center top"
   },
   {
     "id": "df267527-ff8e-4437-a189-2da7af4d1672",
@@ -1866,7 +1917,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Soccer",
     "sourceYear": 2025,
-    "file": "44cb1f34b725ba7d1bfd8b2e200bceba.webp"
+    "file": "44cb1f34b725ba7d1bfd8b2e200bceba.webp",
+    "position": "center top"
   },
   {
     "id": "3d0e0633-e3d9-4931-90f6-e1c9ce173950",
@@ -1875,7 +1927,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2025,
-    "file": "61418f73a992577a032e53d3470ed3c9.webp"
+    "file": "61418f73a992577a032e53d3470ed3c9.webp",
+    "position": "center top"
   },
   {
     "id": "9f088809-2fa9-4927-91fe-3585575524c1",
@@ -1884,7 +1937,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Basketball",
     "sourceYear": 2025,
-    "file": "eb6ff537d8f7b4075f15c93de90e8551.webp"
+    "file": "eb6ff537d8f7b4075f15c93de90e8551.webp",
+    "position": "center top"
   },
   {
     "id": "1a9a2edc-f134-4dc5-9fc5-f738efb87a18",
@@ -1893,7 +1947,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "12b6ca59c5dec7732782999f7d011280.webp"
+    "file": "12b6ca59c5dec7732782999f7d011280.webp",
+    "position": "center top"
   },
   {
     "id": "df267527-ff8e-4437-a189-2da7af4d1672",
@@ -1902,7 +1957,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "9b031f3a7cb86c33c04ca517a47d1f55.webp"
+    "file": "9b031f3a7cb86c33c04ca517a47d1f55.webp",
+    "position": "center top"
   },
   {
     "id": "8ca66678-60e2-4a69-b7ff-953b76d44f59",
@@ -1911,7 +1967,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "5d0586da204de849a1ddfc3c922a7293.webp"
+    "file": "5d0586da204de849a1ddfc3c922a7293.webp",
+    "position": "center top"
   },
   {
     "id": "4964f043-40d1-405b-8013-7a832e434919",
@@ -1920,7 +1977,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "077d3592028d42a1198a0ffc67b9b5ed.webp"
+    "file": "077d3592028d42a1198a0ffc67b9b5ed.webp",
+    "position": "center top"
   },
   {
     "id": "5dcddeef-8e50-4a16-aa83-7c23ed60e5ff",
@@ -1929,7 +1987,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "84dfebd870970dd27d531630524a092e.webp"
+    "file": "84dfebd870970dd27d531630524a092e.webp",
+    "position": "center top"
   },
   {
     "id": "8c9a91f3-2111-499c-82f5-f5f776874fd7",
@@ -1938,7 +1997,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "52fd7d8e573259fab3b977432bfb2a27.webp"
+    "file": "52fd7d8e573259fab3b977432bfb2a27.webp",
+    "position": "center top"
   },
   {
     "id": "c2a0f5e8-5ba5-4658-ad47-362ed88636d7",
@@ -1947,7 +2007,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "6c891ed98acd5a65bca2b3fdf9ab518d.webp"
+    "file": "6c891ed98acd5a65bca2b3fdf9ab518d.webp",
+    "position": "center top"
   },
   {
     "id": "0e0add3c-60f9-4c10-a4ab-05207af7c279",
@@ -1956,7 +2017,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "8b7cdae539bdf2c10508b549427ea496.webp"
+    "file": "8b7cdae539bdf2c10508b549427ea496.webp",
+    "position": "center top"
   },
   {
     "id": "c73445b4-7f6c-4126-97d5-d67fdd059fbb",
@@ -1965,7 +2027,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "1f9421dc05daf2b0ba75283a324b8064.webp"
+    "file": "1f9421dc05daf2b0ba75283a324b8064.webp",
+    "position": "center top"
   },
   {
     "id": "30668d69-8670-48d6-9c7a-1ad877f22d11",
@@ -1974,7 +2037,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "00938de49284791a3f07cc20b0a162e5.webp"
+    "file": "00938de49284791a3f07cc20b0a162e5.webp",
+    "position": "center top"
   },
   {
     "id": "229377c0-e415-43bd-ae84-efaf5a4025c8",
@@ -1983,7 +2047,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "4c8f24eafc4f98b500c12f0a596ce0e1.webp"
+    "file": "4c8f24eafc4f98b500c12f0a596ce0e1.webp",
+    "position": "center top"
   },
   {
     "id": "6c9c8f6d-f0b8-4f45-8fff-201e2406a7b3",
@@ -1992,7 +2057,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Golf",
     "sourceYear": 2025,
-    "file": "037e2907295598e9b77f794228f42e34.webp"
+    "file": "037e2907295598e9b77f794228f42e34.webp",
+    "position": "center top"
   },
   {
     "id": "9d45031a-dc63-48ba-813f-3ba67d3fdc39",
@@ -2001,7 +2067,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "c7caf25993c757c1eec8351ddeec95f0.webp"
+    "file": "c7caf25993c757c1eec8351ddeec95f0.webp",
+    "position": "center top"
   },
   {
     "id": "61c786cc-f072-4858-9bff-c1c7dbc0270a",
@@ -2010,7 +2077,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Track & Field",
     "sourceYear": 2025,
-    "file": "57db4d933a335afdfcdcb9bdde283c03.webp"
+    "file": "57db4d933a335afdfcdcb9bdde283c03.webp",
+    "position": "center top"
   },
   {
     "id": "cae49fc8-bb53-4a89-b88e-dd4eee95ba19",
@@ -2019,7 +2087,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Golf",
     "sourceYear": 2025,
-    "file": "ae57c6bbefdbe23dac26d4bdd47e54d9.webp"
+    "file": "ae57c6bbefdbe23dac26d4bdd47e54d9.webp",
+    "position": "center top"
   },
   {
     "id": "664b7f59-78b6-4277-8725-8bca32bfc87f",
@@ -2028,7 +2097,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Golf",
     "sourceYear": 2025,
-    "file": "47a4c03bf28d844bb71eba508b6e7d0d.webp"
+    "file": "47a4c03bf28d844bb71eba508b6e7d0d.webp",
+    "position": "center top"
   },
   {
     "id": "028c8590-0fa4-4d77-9066-b2a3737afe2d",
@@ -2037,7 +2107,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "559c208f67a83b7f99debf83401de0b1.webp"
+    "file": "559c208f67a83b7f99debf83401de0b1.webp",
+    "position": "center top"
   },
   {
     "id": "cff3dbdf-8c97-41ba-820d-b0a826cc2748",
@@ -2046,7 +2117,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "b7779dc131ca7adf41da8ed84c490cb0.webp"
+    "file": "b7779dc131ca7adf41da8ed84c490cb0.webp",
+    "position": "center top"
   },
   {
     "id": "c8ab54aa-2bb4-4cac-8794-7c6e24767a10",
@@ -2055,7 +2127,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "08177b004462bbd8a8f67b6f2f8d8b7f.webp"
+    "file": "08177b004462bbd8a8f67b6f2f8d8b7f.webp",
+    "position": "center top"
   },
   {
     "id": "c74637ac-b6c5-4435-90ba-fd6c71029c60",
@@ -2064,7 +2137,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "0e014d9a23db5b236701fe714a8a9290.webp"
+    "file": "0e014d9a23db5b236701fe714a8a9290.webp",
+    "position": "center top"
   },
   {
     "id": "17d5ad25-defc-4cae-8077-3591190f6fd0",
@@ -2073,7 +2147,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "2c1878759cbe3c8394e0fea3d6b2c1c2.webp"
+    "file": "2c1878759cbe3c8394e0fea3d6b2c1c2.webp",
+    "position": "center top"
   },
   {
     "id": "258a293e-919c-43f2-a0b3-2085284bf57c",
@@ -2082,7 +2157,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "c23b0589445f5478b65f05ec31a5c672.webp"
+    "file": "c23b0589445f5478b65f05ec31a5c672.webp",
+    "position": "center top"
   },
   {
     "id": "7aee0360-1983-4bb2-bd3b-83991c3e448b",
@@ -2091,7 +2167,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "a9aca37f0074ca8200b727355e652581.webp"
+    "file": "a9aca37f0074ca8200b727355e652581.webp",
+    "position": "center top"
   },
   {
     "id": "93eaded2-1b43-4688-a25c-a3cb7a2f65d5",
@@ -2100,7 +2177,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "ac9cde0cd44c4e14749501788aec9058.webp"
+    "file": "ac9cde0cd44c4e14749501788aec9058.webp",
+    "position": "center top"
   },
   {
     "id": "dc2dfb7d-936a-4c34-a51c-14a44e5030cd",
@@ -2109,7 +2187,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2025,
-    "file": "6854984743ddd88565dac19ad2674ba3.webp"
+    "file": "6854984743ddd88565dac19ad2674ba3.webp",
+    "position": "center top"
   },
   {
     "id": "66fbb99c-455b-486a-944c-e93b837ad918",
@@ -2118,7 +2197,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "419be60d99bad938ef3af2cf3449ad04.webp"
+    "file": "419be60d99bad938ef3af2cf3449ad04.webp",
+    "position": "center top"
   },
   {
     "id": "993e4630-7b21-4b68-80d7-a7340beabd24",
@@ -2127,7 +2207,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "8637091b8de464ef938b15d9d5232526.webp"
+    "file": "8637091b8de464ef938b15d9d5232526.webp",
+    "position": "center top"
   },
   {
     "id": "502a908e-7c02-4e99-af53-b0a22773b7e1",
@@ -2136,7 +2217,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2025,
-    "file": "6a57da2e98d21bd1235585d045e8f4c7.webp"
+    "file": "6a57da2e98d21bd1235585d045e8f4c7.webp",
+    "position": "center top"
   },
   {
     "id": "30668d69-8670-48d6-9c7a-1ad877f22d11",
@@ -2145,7 +2227,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Football",
     "sourceYear": 2025,
-    "file": "3cbe01f59042e28fc1725e36ce3efe63.webp"
+    "file": "3cbe01f59042e28fc1725e36ce3efe63.webp",
+    "position": "center top"
   },
   {
     "id": "2e02d803-dcb5-43e0-8176-0c75d6555cd5",
@@ -2154,7 +2237,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Volleyball",
     "sourceYear": 2025,
-    "file": "4fd874d5798bae65a9558a30453ee386.webp"
+    "file": "4fd874d5798bae65a9558a30453ee386.webp",
+    "position": "center top"
   },
   {
     "id": "1a9a2edc-f134-4dc5-9fc5-f738efb87a18",
@@ -2163,7 +2247,8 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Volleyball",
     "sourceYear": 2025,
-    "file": "ce96cd4f87511dd881cd160c6bf5d2d7.webp"
+    "file": "ce96cd4f87511dd881cd160c6bf5d2d7.webp",
+    "position": "center top"
   }
 ];
 window.GLOBE_ATHLETE_ROSTER = [

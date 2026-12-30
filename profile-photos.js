@@ -19,7 +19,7 @@
       p.sport && active.has(p.sport) && /^[a-f0-9]{32}\.webp$/.test(p.file));
     for (const p of matches) {
       if (matches.filter(q => q.sport === p.sport).length !== 1) continue;
-      result.set(p.sport, {sport:p.sport, sourceYear:p.sourceYear, url:'athlete-data/portraits/' + p.file});
+      result.set(p.sport, {sport:p.sport, sourceYear:p.sourceYear, position:p.position==='center top'?'center top':undefined, url:'athlete-data/portraits/' + p.file});
     }
     for (const p of legacy) {
       const sport = sportName(p.sport);
