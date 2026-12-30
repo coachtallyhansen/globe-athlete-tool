@@ -767,10 +767,16 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football",
       "Track & Field"
     ],
-    "rowId": "male-239",
+    "rowId": "male-200",
     "baselineSports": [
       "Football",
       "Track & Field"
+    ],
+    "aliases": [
+      "Kachedon Cormack"
+    ],
+    "sourceIds": [
+      "d12a41b7-15dd-4a37-8bde-ffef6b17c721"
     ]
   },
   {
@@ -4819,20 +4825,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     "baselineSports": [
       "Football",
       "Basketball"
-    ]
-  },
-  {
-    "id": "d12a41b7-15dd-4a37-8bde-ffef6b17c721",
-    "name": "Kachedon Cormack",
-    "year": "So",
-    "gender": "Male",
-    "rowId": "male-200",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": [
-      "Football",
-      "Baseball"
     ]
   },
   {
