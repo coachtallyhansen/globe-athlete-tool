@@ -98,6 +98,13 @@
        const seasons=sportNames(row.scoredSports||row.sports);
        row={...row,sports:[...new Set(seasons)],scoredSports:seasons};
      }
+     // The sheet's blank formula-ready rows may report 0 academics and 1 athleticism.
+     // Neither is a recorded score. Keep verified sport bonus, but never rank an empty profile.
+     const hasResult=group=>Object.values(group||{}).some(m=>m?.value!=null);
+     if(row.gpaRange==null&&row.strength==null&&row.overall==null&&
+        !hasResult(row.tests)&&!hasResult(row.lifts)){
+       row={...row,academics:null,athleticism:null,strength:null,overall:null,club1000:null};
+     }
      if(row.rosterOnly||row.strength!=null)return row;
      const lifts=Object.fromEntries(Object.entries(row.lifts||{}).map(([k,v])=>[k,{...v,score:null}]));
      return {...row,strength:null,overall:null,lifts};

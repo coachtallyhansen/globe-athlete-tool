@@ -1,6 +1,6 @@
-// GHS 2026-27 roster, reconciled with the live training chart on 2026-12-29 (latest export).
-// Current sports determine participation. The three sheet slots determine the official +0.1 per season bonus.
-// Verified roster preferred names link to training rows; prior profile IDs remain available.
+// GHS 2026-27 roster reconciled with the training chart; all current athletes have a verified training row.
+// Current sports determine participation; the three sheet slots determine the official +0.1 per season bonus.
+// Stable roster profile IDs and historical records are retained.
 window.GLOBE_ATHLETE_ROSTER = [
   {
     "id": "cae49fc8-bb53-4a89-b88e-dd4eee95ba19",
@@ -12,6 +12,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Golf"
     ],
     "rosterSeasons": [
+      "Golf"
+    ],
+    "rowId": "male-234",
+    "baselineSports": [
       "Golf"
     ]
   },
@@ -49,6 +53,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-167",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -83,6 +91,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling",
       "Baseball",
       "Track & Field"
+    ],
+    "rowId": "male-194",
+    "baselineSports": [
+      "Wrestling",
+      "Baseball"
     ]
   },
   {
@@ -100,6 +113,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country",
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "female-171",
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -112,6 +131,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cheer"
     ],
     "rosterSeasons": [
+      "Cheer",
+      "Cheer"
+    ],
+    "rowId": "female-94",
+    "baselineSports": [
       "Cheer",
       "Cheer"
     ]
@@ -224,6 +248,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field",
       "Esports",
       "Golf"
+    ],
+    "rowId": "male-321",
+    "baselineSports": [
+      "Baseball"
     ]
   },
   {
@@ -256,6 +284,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Esports"
     ],
     "rosterSeasons": [
+      "Esports"
+    ],
+    "rowId": "female-157",
+    "baselineSports": [
       "Esports"
     ]
   },
@@ -290,6 +322,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-161",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -303,6 +339,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "female-160",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -315,6 +355,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-147",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -333,6 +377,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim",
       "Soccer",
       "Tennis"
+    ],
+    "rowId": "male-95",
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Tennis"
     ]
   },
   {
@@ -346,6 +396,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Volleyball",
+      "Softball"
+    ],
+    "rowId": "female-152",
+    "baselineSports": [
       "Volleyball",
       "Softball"
     ]
@@ -365,6 +420,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football",
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "male-311",
+    "baselineSports": [
+      "Football",
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -377,6 +438,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rosterSeasons": [
+      "Tennis"
+    ],
+    "rowId": "female-44",
+    "baselineSports": [
       "Tennis"
     ]
   },
@@ -391,6 +456,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-140",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -404,6 +473,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-162",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -416,6 +489,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-150",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -432,6 +509,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "female-141",
+    "baselineSports": [
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -446,6 +528,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Football",
+      "Basketball",
+      "Track & Field"
+    ],
+    "rowId": "male-306",
+    "baselineSports": [
       "Football",
       "Basketball",
       "Track & Field"
@@ -478,6 +566,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball"
     ],
     "rosterSeasons": [
+      "Volleyball"
+    ],
+    "rowId": "female-121",
+    "baselineSports": [
       "Volleyball"
     ]
   },
@@ -549,6 +641,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Football",
+      "Basketball"
+    ],
+    "rowId": "male-97",
+    "baselineSports": [
       "Football",
       "Basketball"
     ]
@@ -669,6 +766,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Football",
       "Track & Field"
+    ],
+    "rowId": "male-239",
+    "baselineSports": [
+      "Football",
+      "Track & Field"
     ]
   },
   {
@@ -703,6 +805,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball",
       "Tennis",
       "Track & Field"
+    ],
+    "rowId": "female-172",
+    "baselineSports": [
+      "Softball"
     ]
   },
   {
@@ -736,6 +842,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rosterSeasons": [
+      "Football",
+      "Wrestling"
+    ],
+    "rowId": "male-326",
+    "baselineSports": [
       "Football",
       "Wrestling"
     ]
@@ -803,6 +914,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Soccer"
+    ],
+    "rowId": "female-168",
+    "baselineSports": [
+      "Soccer"
     ]
   },
   {
@@ -815,6 +930,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football"
     ],
     "rosterSeasons": [
+      "Football"
+    ],
+    "rowId": "male-237",
+    "baselineSports": [
       "Football"
     ]
   },
@@ -833,6 +952,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim",
       "Soccer",
       "Tennis"
+    ],
+    "rowId": "female-50",
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Tennis"
     ]
   },
   {
@@ -846,6 +971,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Golf"
+    ],
+    "rowId": "male-284",
+    "baselineSports": [
+      "Golf"
     ]
   },
   {
@@ -858,6 +987,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-145",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -938,6 +1071,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "male-323",
+    "baselineSports": [
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -994,6 +1132,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "female-164",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -1006,6 +1148,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball"
     ],
     "rosterSeasons": [
+      "Volleyball"
+    ],
+    "rowId": "female-177",
+    "baselineSports": [
       "Volleyball"
     ]
   },
@@ -1045,6 +1191,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Baseball"
+    ],
+    "rowId": "male-94",
+    "baselineSports": [
+      "Basketball",
+      "Baseball"
     ]
   },
   {
@@ -1060,6 +1211,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Track & Field",
       "Golf"
+    ],
+    "rowId": "male-179",
+    "baselineSports": [
+      "Track & Field"
     ]
   },
   {
@@ -1123,6 +1278,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Softball"
+    ],
+    "rowId": "female-96",
+    "baselineSports": [
+      "Softball"
     ]
   },
   {
@@ -1135,6 +1294,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-122",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -1166,6 +1329,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-156",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -1179,6 +1346,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer"
     ],
     "rosterSeasons": [
+      "Football",
+      "Soccer"
+    ],
+    "rowId": "male-96",
+    "baselineSports": [
       "Football",
       "Soccer"
     ]
@@ -1195,6 +1367,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Cheer",
       "Cheer"
+    ],
+    "rowId": "female-93",
+    "baselineSports": [
+      "Cheer",
+      "Cheer"
     ]
   },
   {
@@ -1207,6 +1384,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-148",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -1237,6 +1418,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rosterSeasons": [
+      "Wrestling"
+    ],
+    "rowId": "female-170",
+    "baselineSports": [
       "Wrestling"
     ]
   },
@@ -1321,6 +1506,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Cross Country"
+    ],
+    "rowId": "female-101",
+    "baselineSports": [
+      "Cross Country"
     ]
   },
   {
@@ -1335,6 +1524,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Cross Country",
+      "Wrestling",
+      "Track & Field"
+    ],
+    "rowId": "female-43",
+    "baselineSports": [
       "Cross Country",
       "Wrestling",
       "Track & Field"
@@ -1353,6 +1548,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Volleyball",
       "Soccer"
+    ],
+    "rowId": "female-119",
+    "baselineSports": [
+      "Volleyball",
+      "Soccer"
     ]
   },
   {
@@ -1365,6 +1565,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country"
     ],
     "rosterSeasons": [
+      "Cross Country"
+    ],
+    "rowId": "female-10",
+    "baselineSports": [
       "Cross Country"
     ]
   },
@@ -1415,6 +1619,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country"
     ],
     "rosterSeasons": [
+      "Cross Country"
+    ],
+    "rowId": "male-309",
+    "baselineSports": [
       "Cross Country"
     ]
   },
@@ -1469,6 +1677,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball",
       "Baseball",
       "Track & Field"
+    ],
+    "rowId": "male-319",
+    "baselineSports": [
+      "Football",
+      "Basketball",
+      "Baseball"
     ]
   },
   {
@@ -1482,6 +1696,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "female-149",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -1494,6 +1712,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Baseball"
     ],
     "rosterSeasons": [
+      "Baseball"
+    ],
+    "rowId": "male-330",
+    "baselineSports": [
       "Baseball"
     ]
   },
@@ -1524,6 +1746,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rosterSeasons": [
+      "Wrestling"
+    ],
+    "rowId": "female-95",
+    "baselineSports": [
       "Wrestling"
     ]
   },
@@ -1584,6 +1810,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Track & Field"
+    ],
+    "rowId": "female-45",
+    "baselineSports": [
+      "Track & Field"
     ]
   },
   {
@@ -1596,6 +1826,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "male-314",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -1631,6 +1865,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Track & Field"
+    ],
+    "rowId": "female-175",
+    "baselineSports": [
       "Track & Field"
     ]
   },
@@ -1669,6 +1907,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country",
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "male-312",
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -1683,6 +1927,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
+    ],
+    "rowId": "female-155",
+    "baselineSports": [
       "Cross Country",
       "Basketball",
       "Track & Field"
@@ -1819,6 +2069,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball",
       "Softball",
       "Track & Field"
+    ],
+    "rowId": "female-144",
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Softball"
     ]
   },
   {
@@ -1834,6 +2090,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Cross Country",
       "Softball"
+    ],
+    "rowId": "female-169",
+    "baselineSports": [
+      "Cross Country",
+      "Softball"
     ]
   },
   {
@@ -1846,6 +2107,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "male-310",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -1910,6 +2175,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Cross Country"
+    ],
+    "rowId": "female-135",
+    "baselineSports": [
+      "Cross Country"
     ]
   },
   {
@@ -1925,6 +2194,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Esports",
       "Golf"
+    ],
+    "rowId": "male-318",
+    "baselineSports": [
+      "Esports"
     ]
   },
   {
@@ -1959,6 +2232,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Cross Country",
+      "Wrestling",
+      "Track & Field"
+    ],
+    "rowId": "female-179",
+    "baselineSports": [
       "Cross Country",
       "Wrestling",
       "Track & Field"
@@ -2019,6 +2298,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball",
       "Baseball",
       "Golf"
+    ],
+    "rowId": "male-176",
+    "baselineSports": [
+      "Basketball",
+      "Baseball"
     ]
   },
   {
@@ -2032,6 +2316,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Soccer"
+    ],
+    "rowId": "male-328",
+    "baselineSports": [
+      "Soccer"
     ]
   },
   {
@@ -2044,6 +2332,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Baseball"
     ],
     "rosterSeasons": [
+      "Baseball"
+    ],
+    "rowId": "male-129",
+    "baselineSports": [
       "Baseball"
     ]
   },
@@ -2080,6 +2372,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Cross Country",
       "Track & Field"
+    ],
+    "rowId": "male-241",
+    "baselineSports": [
+      "Cross Country",
+      "Track & Field"
     ]
   },
   {
@@ -2097,6 +2394,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football",
       "Tennis",
       "Track & Field"
+    ],
+    "rowId": "male-238",
+    "baselineSports": [
+      "Football",
+      "Tennis"
     ]
   },
   {
@@ -2153,6 +2455,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Soccer"
+    ],
+    "rowId": "female-154",
+    "baselineSports": [
+      "Soccer"
     ]
   },
   {
@@ -2203,6 +2509,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-120",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -2220,6 +2530,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football",
       "Baseball",
       "Golf"
+    ],
+    "rowId": "male-305",
+    "baselineSports": [
+      "Football",
+      "Baseball"
     ]
   },
   {
@@ -2283,6 +2598,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball",
       "Softball",
       "Track & Field"
+    ],
+    "rowId": "female-123",
+    "baselineSports": [
+      "Volleyball",
+      "Softball"
     ]
   },
   {
@@ -2321,6 +2641,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Volleyball",
+      "Softball"
+    ],
+    "rowId": "female-151",
+    "baselineSports": [
       "Volleyball",
       "Softball"
     ]
@@ -2393,6 +2718,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Wrestling"
+    ],
+    "rowId": "male-240",
+    "baselineSports": [
+      "Wrestling"
     ]
   },
   {
@@ -2426,6 +2755,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Softball"
+    ],
+    "rowId": "female-138",
+    "baselineSports": [
+      "Softball"
     ]
   },
   {
@@ -2439,6 +2772,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Soccer"
+    ],
+    "rowId": "male-320",
+    "baselineSports": [
+      "Soccer"
     ]
   },
   {
@@ -2451,6 +2788,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Track & Field"
+    ],
+    "rowId": "male-285",
+    "baselineSports": [
       "Track & Field"
     ]
   },
@@ -2484,6 +2825,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "male-245",
+    "baselineSports": [
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -2496,6 +2842,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Esports"
     ],
     "rosterSeasons": [
+      "Esports"
+    ],
+    "rowId": "male-316",
+    "baselineSports": [
       "Esports"
     ]
   },
@@ -2546,6 +2896,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "male-236",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -2602,6 +2956,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer",
       "Tennis",
       "Track & Field"
+    ],
+    "rowId": "female-165",
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Tennis"
     ]
   },
   {
@@ -2614,6 +2974,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball"
     ],
     "rosterSeasons": [
+      "Volleyball"
+    ],
+    "rowId": "female-142",
+    "baselineSports": [
       "Volleyball"
     ]
   },
@@ -2628,6 +2992,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-143",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -2640,6 +3008,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Track & Field"
+    ],
+    "rowId": "female-137",
+    "baselineSports": [
       "Track & Field"
     ]
   },
@@ -2654,6 +3026,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "male-92",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -2666,6 +3042,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country"
     ],
     "rosterSeasons": [
+      "Cross Country"
+    ],
+    "rowId": "male-235",
+    "baselineSports": [
       "Cross Country"
     ]
   },
@@ -2723,6 +3103,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "male-307",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -2736,6 +3120,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Track & Field"
+    ],
+    "rowId": "male-91",
+    "baselineSports": [
+      "Track & Field"
     ]
   },
   {
@@ -2748,6 +3136,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "male-12",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -2781,6 +3173,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "female-173",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -2820,6 +3216,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "female-178",
+    "baselineSports": [
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -2833,6 +3234,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "male-174",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -2845,6 +3250,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer"
     ],
     "rosterSeasons": [
+      "Soccer"
+    ],
+    "rowId": "male-322",
+    "baselineSports": [
       "Soccer"
     ]
   },
@@ -2922,6 +3331,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Esports"
+    ],
+    "rowId": "male-324",
+    "baselineSports": [
+      "Esports"
     ]
   },
   {
@@ -2980,6 +3393,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "male-327",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -2997,6 +3414,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country",
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "female-166",
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -3011,6 +3434,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
+    ],
+    "rowId": "female-47",
+    "baselineSports": [
       "Cross Country",
       "Basketball",
       "Track & Field"
@@ -3086,6 +3515,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-91",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -3098,6 +3531,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Softball"
+    ],
+    "rowId": "female-159",
+    "baselineSports": [
       "Softball"
     ]
   },
@@ -3134,6 +3571,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Esports"
     ],
     "rosterSeasons": [
+      "Esports"
+    ],
+    "rowId": "female-90",
+    "baselineSports": [
       "Esports"
     ]
   },
@@ -3247,6 +3688,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Volleyball",
       "Soccer"
+    ],
+    "rowId": "female-174",
+    "baselineSports": [
+      "Volleyball",
+      "Soccer"
     ]
   },
   {
@@ -3282,6 +3728,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Esports"
     ],
     "rosterSeasons": [
+      "Esports"
+    ],
+    "rowId": "male-244",
+    "baselineSports": [
       "Esports"
     ]
   },
@@ -3321,6 +3771,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Baseball",
       "Track & Field"
+    ],
+    "rowId": "male-313",
+    "baselineSports": [
+      "Baseball"
     ]
   },
   {
@@ -3360,6 +3814,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim",
       "Soccer",
       "Tennis"
+    ],
+    "rowId": "male-233",
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Tennis"
     ]
   },
   {
@@ -3372,6 +3832,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball"
     ],
     "rosterSeasons": [
+      "Volleyball"
+    ],
+    "rowId": "female-153",
+    "baselineSports": [
       "Volleyball"
     ]
   },
@@ -3386,6 +3850,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Cheer"
+    ],
+    "rowId": "female-46",
+    "baselineSports": [
+      "Cheer"
     ]
   },
   {
@@ -3399,6 +3867,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Cross Country",
+      "Track & Field"
+    ],
+    "rowId": "male-177",
+    "baselineSports": [
       "Cross Country",
       "Track & Field"
     ]
@@ -3453,6 +3926,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Swim",
       "Soccer"
+    ],
+    "rowId": "male-178",
+    "baselineSports": [
+      "Swim",
+      "Soccer"
     ]
   },
   {
@@ -3488,6 +3966,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim"
     ],
     "rosterSeasons": [
+      "Swim"
+    ],
+    "rowId": "female-146",
+    "baselineSports": [
       "Swim"
     ]
   },
@@ -3527,6 +4009,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Softball",
       "Tennis"
+    ],
+    "rowId": "female-118",
+    "baselineSports": [
+      "Softball"
     ]
   },
   {
@@ -3540,6 +4026,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Basketball"
+    ],
+    "rowId": "male-89",
+    "baselineSports": [
+      "Basketball"
     ]
   },
   {
@@ -3552,6 +4042,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rosterSeasons": [
+      "Basketball"
+    ],
+    "rowId": "male-243",
+    "baselineSports": [
       "Basketball"
     ]
   },
@@ -3585,6 +4079,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Football",
       "Baseball"
+    ],
+    "rowId": "male-175",
+    "baselineSports": [
+      "Football",
+      "Baseball"
     ]
   },
   {
@@ -3599,6 +4098,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Football",
+      "Wrestling",
+      "Track & Field"
+    ],
+    "rowId": "male-317",
+    "baselineSports": [
       "Football",
       "Wrestling",
       "Track & Field"
@@ -3674,6 +4179,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "female-92",
+    "baselineSports": [
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -3691,6 +4201,12 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country",
       "Basketball",
       "Track & Field"
+    ],
+    "rowId": "male-325",
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -3703,6 +4219,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer"
     ],
     "rosterSeasons": [
+      "Soccer"
+    ],
+    "rowId": "female-163",
+    "baselineSports": [
       "Soccer"
     ]
   },
@@ -3717,6 +4237,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Basketball",
+      "Softball"
+    ],
+    "rowId": "female-124",
+    "baselineSports": [
       "Basketball",
       "Softball"
     ]
@@ -3771,6 +4296,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Basketball",
       "Softball"
+    ],
+    "rowId": "female-158",
+    "baselineSports": [
+      "Basketball",
+      "Softball"
     ]
   },
   {
@@ -3783,6 +4313,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rosterSeasons": [
+      "Tennis"
+    ],
+    "rowId": "female-125",
+    "baselineSports": [
       "Tennis"
     ]
   },
@@ -3799,6 +4333,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Football",
       "Baseball"
+    ],
+    "rowId": "male-329",
+    "baselineSports": [
+      "Football",
+      "Baseball"
     ]
   },
   {
@@ -3812,6 +4351,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Basketball",
+      "Softball"
+    ],
+    "rowId": "female-176",
+    "baselineSports": [
       "Basketball",
       "Softball"
     ]
@@ -3863,6 +4407,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Track & Field"
+    ],
+    "rowId": "male-315",
+    "baselineSports": [
       "Track & Field"
     ]
   },
@@ -3980,6 +4528,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Football"
+    ],
+    "rowId": "male-308",
+    "baselineSports": [
+      "Football"
     ]
   },
   {
@@ -3993,6 +4545,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rosterSeasons": [
+      "Swim",
+      "Tennis"
+    ],
+    "rowId": "male-242",
+    "baselineSports": [
       "Swim",
       "Tennis"
     ]
@@ -4071,6 +4628,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rosterSeasons": [
       "Volleyball"
+    ],
+    "rowId": "female-136",
+    "baselineSports": [
+      "Volleyball"
     ]
   },
   {
@@ -4084,6 +4645,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Basketball",
+      "Softball"
+    ],
+    "rowId": "female-139",
+    "baselineSports": [
       "Basketball",
       "Softball"
     ]
@@ -4101,6 +4667,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Softball",
       "Track & Field"
+    ],
+    "rowId": "female-126",
+    "baselineSports": [
+      "Softball"
     ]
   },
   {
@@ -4344,6 +4914,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rosterSeasons": [
       "Tennis",
       "Esports"
+    ],
+    "rowId": "male-93",
+    "baselineSports": [
+      "Tennis"
     ]
   },
   {
