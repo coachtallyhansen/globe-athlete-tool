@@ -22,12 +22,7 @@
     <div class="stdBody">
       <p class="stdGuide">Find the highest star rating you reach. Meet or beat the number in that column.</p>
       <section class="stdTests">
-        <div class="stdHeading"><h3>Athleticism</h3>
-          <div class="stdSwitch" role="group" aria-label="Age group">
-            <button type="button" data-age="0">Ages 14–16</button>
-            <button type="button" data-age="1">17–19</button>
-          </div>
-        </div>
+        <h3>Athleticism</h3>
         <p>Higher is better for throws and jumps. Lower is better for times.</p>
         <div id="stdTests"></div>
       </section>
@@ -48,7 +43,7 @@
   document.body.appendChild(modal);
   const get=q=>modal.querySelector(q);
   const weight=get('#stdWeight');
-  let group='Male',age=0;
+  let group='Male';
   function table(target,caption,labels,values){
     const head=[1,2,3,4,5].map(i=>`<th scope="col" aria-label="${i} star${i===1?'':'s'}">${i}<span>★</span></th>`).join('');
     const rows=labels.map(([name,unit,timed],i)=>{
@@ -58,10 +53,6 @@
       return `<tr><th scope="row">${name} <small>${unit}</small></th>${cells.map(n=>`<td>${n}</td>`).join('')}</tr>`;
     }).join('');
     get(target).innerHTML=`<table aria-label="${caption}"><thead><tr><th scope="col">${target==='#stdTests'?'Test':target==='#stdLifts'?'Lift':'Measure'}</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
-  }
-  function showTests(){
-    modal.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.age===age)));
-    table('#stdTests',group+' athletic tests, ages '+(age?'17–19':'14–16'),tests,trainingStandards[group].ages[age]);
   }
   function showLifts(){
     table('#stdLifts',group+' strength, '+weight.selectedOptions[0].text,lifts,trainingStandards[group].lifts[weight.selectedIndex]);
@@ -74,11 +65,11 @@
       const label=i===0?'Under '+limits[0]:i===limits.length?n+'+':n+'–'+(limits[i]-1);
       return new Option(label+' lb',String(i));
     }));
-    showTests();showLifts();
+    table('#stdTests',group+' athletic tests',tests,trainingStandards[group].tests);
+    showLifts();
   }
   table('#stdGrades','GPA standards',[['GPA','']],[[2,2.5,3,3.5]]);
   modal.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>showGroup(b.dataset.group));
-  modal.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{age=+b.dataset.age;showTests()});
   weight.onchange=showLifts;
   get('.stdClose').onclick=()=>modal.close();
   modal.addEventListener('close',()=>{
@@ -87,7 +78,7 @@
   function open(){
     const id=new URLSearchParams(location.hash.slice(1)).get('athlete');
     const athlete=id&&AthleteRoster.byId(DATA.athletes,id);
-    age=0;showGroup(athlete?.gender||document.querySelector('input[name=gender]:checked')?.value);
+    showGroup(athlete?.gender||document.querySelector('input[name=gender]:checked')?.value);
     modal.showModal();modal.scrollTop=0;
   }
   document.querySelectorAll('[data-standards]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=open});

@@ -9,3 +9,6 @@ The athletic director has authorized publishing a named sports portrait without 
 
 ## Student sign-in
 On every new roster upload, audit student account readiness for the full current GHS athlete roster. Provision exact verified district-email links in the private Web App Accounts sheet while preserving existing account identities, status and coach/admin roles. Use name-based auto-linking only when the match is unique; ask for the exact school email or verified school directory export for ambiguity or deviations. Never publish student emails, Google account subjects, or session credentials. Do not invent login addresses. Retain student-only, opt-in seven-day private-device sessions and shorter shared-device/coach sessions.
+
+## Scoring standards
+Use one athletic test scale per male or female group for all grades. Age and grade never determine scores. Keep grade for identification, profiles and filters. Do not populate age when provisioning rows, require it for a rating, or show age or grade in Standards. Keep the web guide aligned with the active chart cutoffs. Strength still requires bodyweight.
