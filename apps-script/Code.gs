@@ -13,11 +13,23 @@ const METRICS={
   squat:{label:'Back Squat',unit:'lb',raws:[89,94,99,104,109],timed:false},dead:{label:'Deadlift',unit:'lb',raws:[114,119,124,129,134],timed:false},clean:{label:'Clean',unit:'lb',raws:[139,144,149,154,159],timed:false}
 };
 
-function doGet(e){try{if(e&&e.parameter&&e.parameter.mode==='health')return json_({ok:true,service:'Globe Athlete Public Data',version:'v10-student-submissions'});return json_(buildPublicPayload_())}catch(err){return json_({ok:false,error:msg_(err),generatedAt:new Date().toISOString()})}}
+function doGet(e){try{if(e&&e.parameter&&e.parameter.mode==='health')return json_({ok:true,service:'Globe Athlete Public Data',version:'v11-school-sessions'});return json_(buildPublicPayload_())}catch(err){return json_({ok:false,error:msg_(err),generatedAt:new Date().toISOString()})}}
 function doPost(e){try{
   const b=parseBody_(e),action=String(b.action||'').trim();if(!action)return json_({ok:false,code:'MISSING_ACTION',error:'Missing action.'});
-  const claims=verifyToken_(b.idToken),ss=getSpreadsheet_(),a=resolveAccount_(ss,claims);if(!a.ok)return json_(a);
-  if(action==='session')return json_({ok:true,role:a.role,email:claims.email,athlete:a.athlete?sessionAthlete_(a.athlete,a.primarySport):null});
+  const token=String(b.appSession||'').trim();
+  if(action==='logout'){revokeAppSession_(token);return json_({ok:true})}
+  const claims=token?verifyAppSession_(token):verifyToken_(b.idToken),ss=getSpreadsheet_();
+  // A durable session can never recreate a deleted account. Always recheck the account's current role and status.
+  const a=token?resolveAccount_(ss,claims,false):resolveGoogleAccount_(ss,claims);
+  if(!a.ok){if(token)revokeAppSession_(token);return json_(a)}
+  if(token&&String(claims.role||'').toLowerCase()!==String(a.role||'').toLowerCase()){revokeAppSession_(token);throw authError_('SESSION_EXPIRED','Your access changed. Sign in again.')}
+  if(action==='session'){
+    const result={ok:true,role:a.role,email:claims.email,athlete:a.athlete?sessionAthlete_(a.athlete,a.primarySport):null};
+    if(token){
+      result.sessionExpiresAt=claims.expiresAt;result.remember=claims.remember;
+    }else Object.assign(result,issueAppSession_(claims,a.role,b.remember===true&&isStudent_(a.role)));
+    return json_(result);
+  }
   if(action==='setPrimarySport'){if(!a.athlete)return json_({ok:false,code:'NO_ATHLETE',error:'This account is not linked to an athlete.'});const s=String(b.sport||'').trim();if(!s||!a.athlete.sports.includes(s))return json_({ok:false,code:'INVALID_SPORT',error:'Choose one of the sports assigned to this athlete.'});updatePrimarySport_(a.sheet,a.rowNumber,s);CacheService.getScriptCache().remove(PUBLIC_CACHE_KEY);return json_({ok:true,primarySportIcon:s,primarySport:sportName_(s),athlete:sessionAthlete_(a.athlete,s)})}
   if(action==='coachProfileReview'){if(!isCoach_(a.role))return json_(forbiddenCoach_());return json_(coachProfileReview_(ss))}
   if(action==='coachScoreContext'){if(!isCoach_(a.role))return json_(forbiddenCoach_());return json_(coachContext_(ss,b))}
@@ -31,14 +43,69 @@ function doPost(e){try{
   if(action==='coachPendingScores'){if(!isCoach_(a.role))return json_(forbiddenCoach_());return json_(pendingScores_(ss))}
   if(action==='coachReviewSubmission'){if(!isCoach_(a.role))return json_(forbiddenCoach_());return json_(reviewSubmission_(ss,b,claims))}
   return json_({ok:false,code:'UNKNOWN_ACTION',error:'Unknown action.'});
-}catch(err){return json_({ok:false,code:'SERVER_ERROR',error:msg_(err)})}}
+}catch(err){return json_({ok:false,code:err&&err.authCode||'SERVER_ERROR',error:msg_(err)})}}
 function forbiddenCoach_(){return{ok:false,code:'FORBIDDEN',error:'Coach access required.'}}function forbiddenStudent_(){return{ok:false,code:'FORBIDDEN',error:'Student athlete access required.'}}function msg_(e){return String(e&&e.message?e.message:e)}
 function parseBody_(e){const t=e&&e.postData&&e.postData.contents?e.postData.contents:'';if(!t)return{};try{return JSON.parse(t)}catch(_){throw new Error('Invalid request body.')}}
 function getSpreadsheet_(){const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');if(!id)throw new Error('Missing Script Property: SPREADSHEET_ID');return SpreadsheetApp.openById(id)}
-function verifyToken_(token){token=String(token||'').trim();if(!token)throw new Error('Missing Google sign-in token.');const cid=String(PropertiesService.getScriptProperties().getProperty('GOOGLE_CLIENT_ID')||'').trim();if(!cid)throw new Error('Missing Script Property: GOOGLE_CLIENT_ID');const r=UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(token),{muteHttpExceptions:true});if(r.getResponseCode()!==200)throw new Error('Google sign-in token could not be verified.');const c=JSON.parse(r.getContentText()),email=String(c.email||'').trim().toLowerCase(),hd=String(c.hd||'').trim().toLowerCase();if(String(c.aud||'')!==cid)throw new Error('Google sign-in token was issued for a different app.');if(!(c.email_verified===true||String(c.email_verified).toLowerCase()==='true'))throw new Error('Google account email is not verified.');if(!email.endsWith('@'+ALLOWED_DOMAIN)||hd!==ALLOWED_DOMAIN)throw new Error('Please sign in with a @'+ALLOWED_DOMAIN+' account.');if(!Number(c.exp)||Number(c.exp)*1000<Date.now())throw new Error('Google sign-in token has expired.');return{email,sub:String(c.sub||'')}}
+// Google verifies the ID token at initial sign-in; subsequent actions use our revocable app session.
+function authError_(code,message){const err=new Error(message);err.authCode=code;return err}
+function verifyToken_(token){
+  token=String(token||'').trim();if(!token)throw authError_('AUTH_REQUIRED','Please sign in with your district Google account.');
+  const cid=String(PropertiesService.getScriptProperties().getProperty('GOOGLE_CLIENT_ID')||'').trim();
+  if(!cid)throw new Error('Google sign-in is not configured.');
+  const r=UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(token),{muteHttpExceptions:true});
+  if(r.getResponseCode()!==200){
+    if([400,401,403].includes(r.getResponseCode()))throw authError_('GOOGLE_TOKEN_INVALID','Google sign-in has expired or could not be verified. Please sign in again.');
+    throw new Error('Google sign-in is temporarily unavailable. Please try again shortly.');
+  }
+  const c=JSON.parse(r.getContentText()),email=String(c.email||'').trim().toLowerCase(),hd=String(c.hd||'').trim().toLowerCase(),sub=String(c.sub||'').trim();
+  if(String(c.aud||'')!==cid||!['accounts.google.com','https://accounts.google.com'].includes(String(c.iss||''))||!sub)throw authError_('GOOGLE_TOKEN_INVALID','Google sign-in was not issued for this app. Please sign in again.');
+  if(!(c.email_verified===true||String(c.email_verified).toLowerCase()==='true')||!email.endsWith('@'+ALLOWED_DOMAIN)||hd!==ALLOWED_DOMAIN)throw authError_('DISTRICT_ACCOUNT_REQUIRED','Please choose your @'+ALLOWED_DOMAIN+' student or staff account.');
+  if(!Number(c.exp)||Number(c.exp)*1000<=Date.now())throw authError_('GOOGLE_TOKEN_INVALID','Google sign-in has expired. Please sign in again.');
+  return{email,sub};
+}
+
+// Only a hash of each opaque app session is stored, never the bearer token. Sessions have
+// fixed expirations; every authenticated request re-checks the private account sheet.
+const SESSION_PREFIX='GLOBE_SESSION_V1:',SESSION_SHARED_MS=12*60*60*1000,SESSION_TRUSTED_MS=7*24*60*60*1000,SESSION_DEVICE_LIMIT=4;
+function sessionKey_(token){
+  if(!/^[a-f0-9]{64}$/.test(token))return '';
+  const bytes=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,token,Utilities.Charset.UTF_8);
+  return SESSION_PREFIX+bytes.map(n=>('0'+((n+256)%256).toString(16)).slice(-2)).join('');
+}
+function verifyAppSession_(token){
+  const key=sessionKey_(token),props=PropertiesService.getScriptProperties();
+  const raw=key&&props.getProperty(key);let c=null;try{if(raw)c=JSON.parse(raw)}catch(_){}
+  if(!c||!c.sub||!String(c.email||'').endsWith('@'+ALLOWED_DOMAIN)||!Number.isFinite(c.expiresAt)||Date.now()>=c.expiresAt){
+    if(key&&raw)props.deleteProperty(key);
+    throw authError_('SESSION_EXPIRED','Your sign-in expired. Please sign in again.');
+  }
+  return c;
+}
+function revokeAppSession_(token){const key=sessionKey_(String(token||''));if(key)PropertiesService.getScriptProperties().deleteProperty(key)}
+function issueAppSession_(claims,role,remember){
+  const lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{
+    const now=Date.now(),props=PropertiesService.getScriptProperties(),all=props.getProperties(),mine=[];
+    // Purge expired session entries; leave all other project properties untouched.
+    Object.keys(all).filter(k=>k.startsWith(SESSION_PREFIX)).forEach(k=>{
+      let c=null;try{c=JSON.parse(all[k])}catch(_){}
+      if(!c||!Number.isFinite(c.expiresAt)||c.expiresAt<=now)props.deleteProperty(k);
+      else if(c.sub===claims.sub)mine.push({key:k,issuedAt:c.issuedAt});
+    });
+    mine.sort((a,b)=>a.issuedAt-b.issuedAt);
+    while(mine.length>=SESSION_DEVICE_LIMIT)props.deleteProperty(mine.shift().key);
+    let token,key;do{token=(Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'').toLowerCase();key=sessionKey_(token)}while(!key||props.getProperty(key));
+    const expiresAt=now+(remember?SESSION_TRUSTED_MS:SESSION_SHARED_MS);
+    props.setProperty(key,JSON.stringify({email:claims.email,sub:claims.sub,role,issuedAt:now,expiresAt,remember:!!remember}));
+    return{appSession:token,sessionExpiresAt:expiresAt,remember:!!remember};
+  }finally{lock.releaseLock()}
+}
 
 function getAccountsSheet_(ss){let sh=ss.getSheetByName(ACCOUNTS_SHEET);if(!sh){sh=ss.insertSheet(ACCOUNTS_SHEET);sh.getRange(1,1,1,8).setValues([['Email','Google Sub','Athlete Name','Gender','Primary Sport','Role','Status','Updated At']]);sh.setFrozenRows(1)}return sh}
-function resolveAccount_(ss,c){const sh=getAccountsSheet_(ss),v=sh.getDataRange().getValues();for(let r=1;r<v.length;r++){const row=v[r];if(String(row[0]||'').trim().toLowerCase()!==c.email)continue;const status=String(row[6]||'Active').trim();if(/^(disabled|inactive|blocked)$/i.test(status))return{ok:false,code:'ACCOUNT_DISABLED',error:'This web app account is disabled.'};const sub=String(row[1]||'').trim();if(sub&&sub!==c.sub)return{ok:false,code:'ACCOUNT_MISMATCH',error:'This email is linked to a different Google account.'};if(!sub&&c.sub)sh.getRange(r+1,2).setValue(c.sub);const role=String(row[5]||'Student').trim()||'Student',name=String(row[2]||'').trim(),gender=String(row[3]||'').trim(),primary=String(row[4]||'').trim(),ath=name?findAthlete_(ss,name,gender):null;if(/^student$/i.test(role)&&!ath)return{ok:false,code:'ATHLETE_NOT_FOUND',error:'Your account is linked, but the athlete record could not be found.'};return{ok:true,role,athlete:ath,primarySport:primary,sheet:sh,rowNumber:r+1}}
+function resolveGoogleAccount_(ss,c){const lock=LockService.getScriptLock();lock.waitLock(10000);try{return resolveAccount_(ss,c,true)}finally{lock.releaseLock()}}
+function resolveAccount_(ss,c,allowAutoLink=true){const sh=getAccountsSheet_(ss),v=sh.getDataRange().getValues();for(let r=1;r<v.length;r++){const row=v[r];if(String(row[0]||'').trim().toLowerCase()!==c.email)continue;const status=String(row[6]||'Active').trim();if(/^(disabled|inactive|blocked)$/i.test(status))return{ok:false,code:'ACCOUNT_DISABLED',error:'This web app account is disabled.'};const sub=String(row[1]||'').trim();if((!allowAutoLink&&!sub)||(sub&&sub!==c.sub))return{ok:false,code:'ACCOUNT_MISMATCH',error:'This email is linked to a different Google account.'};if(!sub&&c.sub)sh.getRange(r+1,2).setValue(c.sub);const role=String(row[5]||'Student').trim()||'Student',name=String(row[2]||'').trim(),gender=String(row[3]||'').trim(),primary=String(row[4]||'').trim(),ath=name?findAthlete_(ss,name,gender):null;if(/^student$/i.test(role)&&!ath)return{ok:false,code:'ATHLETE_NOT_FOUND',error:'Your account is linked, but the athlete record could not be found.'};return{ok:true,role,athlete:ath,primarySport:primary,sheet:sh,rowNumber:r+1}}
+  if(!allowAutoLink)return{ok:false,code:'ACCOUNT_NOT_LINKED',error:'This account is no longer linked. Please contact athletics.'};
   const ath=autoMatch_(ss,c.email);if(!ath)return{ok:false,code:'ACCOUNT_NOT_LINKED',error:'Your district account is not linked to an athlete profile yet.',email:c.email};const rn=sh.getLastRow()+1;sh.getRange(rn,1,1,8).setValues([[c.email,c.sub,ath.name,ath.gender,'','Student','Active',new Date()]]);return{ok:true,role:'Student',athlete:ath,primarySport:'',sheet:sh,rowNumber:rn}}
 function isCoach_(r){return/^(coach|admin)$/i.test(String(r||'').trim())}function isStudent_(r){return/^student$/i.test(String(r||'').trim())}
 function emailLocal_(name){const p=String(name||'').trim().split(/\s+/).filter(Boolean),clean=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');return p.length<2?'':clean(p[0])+'.'+clean(p[p.length-1])}

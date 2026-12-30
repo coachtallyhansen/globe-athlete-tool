@@ -1,0 +1,37 @@
+// Synthetic-only session tests. No production identity, secret or spreadsheet is involved.
+const {readFileSync}=require('node:fs'),{createHash,randomUUID}=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+const code=readFileSync(process.argv[2]||'apps-script/Code.gs','utf8');let now=Date.now();
+class Clock extends Date{static now(){return now}}
+const props=new Map([['SPREADSHEET_ID','test-sheet'],['GOOGLE_CLIENT_ID','test-client']]);
+const propertyStore={getProperty:k=>props.get(k)||null,getProperties:()=>Object.fromEntries(props),setProperty:(k,v)=>props.set(k,v),deleteProperty:k=>props.delete(k)};
+let lockHeld=false;
+const accountRows=[['Email','Google Sub','Athlete Name','Gender','Primary Sport','Role','Status','Updated At'],['student.one@globeschools.org','','Student One','Female','','Student','Active',''],['coach.one@globeschools.org','coach-sub','','','','Coach','Active','']];
+const accountSheet={getDataRange:()=>({getValues:()=>accountRows.map(r=>r.slice())}),getLastRow:()=>accountRows.length,getRange:(r,c)=>({setValue:v=>{accountRows[r-1][c-1]=v},setValues:v=>{accountRows[r-1]=v[0].slice()}})};
+const male=[];const female=Array.from({length:6},()=>[]);female[5]=['Student One','Sr','','','','⚽','',''];
+const ss={getSheetByName:n=>n==='Web App Accounts'?accountSheet:n==='Athlete Metrics (Male)'?{getDataRange:()=>({getValues:()=>male})}:n==='Athlete Metrics (Female)'?{getDataRange:()=>({getValues:()=>female})}:null};
+let tokenCalls=0,claims={aud:'test-client',iss:'https://accounts.google.com',email:'student.one@globeschools.org',email_verified:'true',hd:'globeschools.org',sub:'student-sub',exp:Math.floor(now/1000)+3600};
+const ctx=vm.createContext({Date:Clock,PropertiesService:{getScriptProperties:()=>propertyStore},SpreadsheetApp:{openById:()=>ss},LockService:{getScriptLock:()=>({waitLock:()=>{assert.equal(lockHeld,false);lockHeld=true},releaseLock:()=>{assert.equal(lockHeld,true);lockHeld=false}})},Utilities:{getUuid:randomUUID,DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},computeDigest:(alg,v)=>[...createHash(alg).update(v).digest()].map(v=>v>127?v-256:v)},UrlFetchApp:{fetch:()=>{tokenCalls++;return{getResponseCode:()=>200,getContentText:()=>JSON.stringify(claims)}}},ContentService:{MimeType:{JSON:'application/json'},createTextOutput:str=>({setMimeType:()=>JSON.parse(str)})}});
+vm.runInContext(code,ctx);
+const post=b=>ctx.doPost({postData:{contents:JSON.stringify(b)}});
+assert.equal(post({action:'session'}).code,'AUTH_REQUIRED');
+const login=post({action:'session',idToken:'synthetic-id',remember:true});
+assert.equal(login.ok,true);assert.equal(login.role,'Student');assert.equal(login.athlete.id,'female-6');assert.equal(login.remember,true);assert.equal(login.sessionExpiresAt-now,7*86400000);
+assert.match(login.appSession,/^[a-f0-9]{64}$/);assert.equal(accountRows[1][1],'student-sub');
+assert.equal([...props.keys()].some(k=>k.includes(login.appSession)),false);assert.equal([...props.values()].some(v=>v.includes(login.appSession)),false);
+const calls=tokenCalls;now+=2*3600000;
+assert.equal(post({action:'session',appSession:login.appSession}).ok,true);assert.equal(tokenCalls,calls);
+assert.equal(post({action:'coachPendingScores',appSession:login.appSession}).code,'FORBIDDEN');
+assert.equal(post({action:'session',appSession:'a'.repeat(64)}).code,'SESSION_EXPIRED');
+accountRows[1][6]='Disabled';assert.equal(post({action:'session',appSession:login.appSession}).code,'ACCOUNT_DISABLED');accountRows[1][6]='Active';assert.equal(post({action:'session',appSession:login.appSession}).code,'SESSION_EXPIRED');
+claims.exp=Math.floor(now/1000)+3600;const second=post({action:'session',idToken:'fresh',remember:false});
+assert.equal(second.ok,true);assert.equal(second.remember,false);assert.equal(second.sessionExpiresAt-now,12*3600000);assert.equal(post({action:'logout',appSession:second.appSession}).ok,true);assert.equal(post({action:'session',appSession:second.appSession}).code,'SESSION_EXPIRED');
+const third=post({action:'session',idToken:'fresh',remember:true});now+=7*86400000+1;assert.equal(post({action:'session',appSession:third.appSession}).code,'SESSION_EXPIRED');
+claims.exp=Math.floor(now/1000)+3600;
+const fourth=post({action:'session',idToken:'fresh',remember:true});accountRows[1][5]='Coach';assert.equal(post({action:'coachPendingScores',appSession:fourth.appSession}).code,'SESSION_EXPIRED');accountRows[1][5]='Student';
+const fifth=post({action:'session',idToken:'fresh',remember:true});const oldAccount=accountRows.splice(1,1)[0];assert.equal(post({action:'session',appSession:fifth.appSession}).code,'ACCOUNT_NOT_LINKED');assert.equal(accountRows.length,2);accountRows.splice(1,0,oldAccount);
+claims={...claims,email:'coach.one@globeschools.org',sub:'coach-sub'};const coach=post({action:'session',idToken:'coach',remember:true});
+assert.equal(coach.ok,true);assert.equal(coach.role,'Coach');assert.equal(coach.remember,false);assert.equal(coach.sessionExpiresAt-now,12*3600000);
+claims={...claims,email:'outside@other.example',hd:'other.example'};assert.equal(post({action:'session',idToken:'bad'}).code,'DISTRICT_ACCOUNT_REQUIRED');
+claims={...claims,email:'student.one@globeschools.org',hd:'globeschools.org',sub:'wrong-sub'};assert.equal(post({action:'session',idToken:'bad-sub'}).code,'ACCOUNT_MISMATCH');
+claims.sub='student-sub';const group=Array.from({length:5},()=>post({action:'session',idToken:'fresh',remember:true}));assert(group.every(x=>x.ok));assert.equal(post({action:'session',appSession:group[0].appSession}).code,'SESSION_EXPIRED');assert.equal(post({action:'session',appSession:group[4].appSession}).ok,true);
+console.log('PASS: verified identity, exact account, hashed opaque tokens, seven-day and twelve-hour lifetimes, post-Google-expiry use, forbidden role, disabled/deleted account, role change, sign-out, expiry, invalid domain/subject and device cap.');
