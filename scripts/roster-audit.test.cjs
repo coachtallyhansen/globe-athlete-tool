@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {parseCSV,registrations,audit}=require('./roster-audit.cjs');
+const csv='School,First Name,Last Name,Gender,Grade,Sports,Email\r\nGHS,Test,Athlete,Male,11,"GHS 2026-27 Fall Boys Football\nGHS 2026-27 Spring Boys Baseball",private@example.test\r\nHDMS,Other,Athlete,Male,8,"HDMS 2026-27 Fall Boys Football",private@example.test\r\n';
+const rows=parseCSV(csv);assert.equal(rows.length,2);assert.equal(rows[0].rawSports.length,2);assert.equal(rows[0].email,undefined);assert.equal(registrations(rows[0],'2026-27').pairs.length,2);
+const x={...rows[0],rawSports:['GHS 2026-27 Winter Boys Wrestling','GHS 2026-27 Winter Girls Wrestling']};
+assert.equal(registrations(x,'2026-27').pairs.length,1);assert.equal(registrations(x,'2026-27').issues.length,1);
+const directory=[{id:'b9ab4a29-d56b-44ce-b843-ab93f9c85b02',name:'Test Athlete',year:'Jr',gender:'Male',active:true,sports:['Football'],rosterSeasons:['Football'],rowId:'male-8'}];
+const a={id:'male-8',name:'Test Athlete',year:'Jr',gender:'Male',sports:['🏈'],overall:3.1,academics:3,athleticism:3,strength:3,sportBonus:.1,tests:{},lifts:{}};
+const result=audit({csv,directory,catalog:[],bundle:[],live:{ok:true,athletes:[a]},inventory:[{name:'Athlete, Test.jpg',sport:'Baseball',year:2025}],schoolYear:'2026-27'});
+assert.equal(result.athletes,1);assert.equal(result.directoryIssues[0].type,'participation change');
+assert.equal(result.photoIssues.find(x=>x.sport==='Baseball').latestSourceYear,2025);
+assert(result.scoreIssues.some(x=>x.type==='season bonus mismatch'));
+assert(result.scoreIssues.some(x=>x.type==='missing snapshot row'));
+assert(!JSON.stringify(result).includes('private@example.test'));
+console.log('Roster audit tests passed');

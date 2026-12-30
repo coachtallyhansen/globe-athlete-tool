@@ -1,4 +1,4 @@
-// GHS 2026-27 roster, reconciled with the live training chart on 2026-12-29.
+// GHS 2026-27 roster, reconciled with the live training chart on 2026-12-29 (latest export).
 // Current sports determine participation. The three sheet slots determine the official +0.1 per season bonus.
 // Verified roster preferred names link to training rows; prior profile IDs remain available.
 window.GLOBE_ATHLETE_ROSTER = [
@@ -359,13 +359,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "sports": [
       "Football",
       "Basketball",
-      "Baseball",
       "Track & Field"
     ],
     "rosterSeasons": [
       "Football",
       "Basketball",
-      "Baseball",
       "Track & Field"
     ]
   },
@@ -666,12 +664,10 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": true,
     "sports": [
       "Football",
-      "Baseball",
       "Track & Field"
     ],
     "rosterSeasons": [
       "Football",
-      "Baseball",
       "Track & Field"
     ]
   },
@@ -2094,13 +2090,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": true,
     "sports": [
       "Football",
-      "Baseball",
       "Tennis",
       "Track & Field"
     ],
     "rosterSeasons": [
       "Football",
-      "Baseball",
       "Tennis",
       "Track & Field"
     ]
@@ -2236,16 +2230,19 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": true,
     "sports": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ],
     "rosterSeasons": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ],
     "rowId": "male-148",
     "baselineSports": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ]
   },
   {
@@ -2256,16 +2253,19 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": true,
     "sports": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ],
     "rosterSeasons": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ],
     "rowId": "male-295",
     "baselineSports": [
       "Football",
-      "Wrestling"
+      "Wrestling",
+      "Baseball"
     ]
   },
   {
@@ -3780,11 +3780,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     "gender": "Female",
     "active": true,
     "sports": [
-      "Basketball",
       "Tennis"
     ],
     "rosterSeasons": [
-      "Basketball",
       "Tennis"
     ]
   },
@@ -4156,13 +4154,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     "name": "Kingslee Zamora",
     "year": "So",
     "gender": "Male",
-    "active": true,
-    "sports": [
-      "Basketball"
-    ],
-    "rosterSeasons": [
-      "Basketball"
-    ]
+    "active": false,
+    "sports": [],
+    "rosterSeasons": []
   },
   {
     "id": "d6d465a9-6557-4497-b560-d439d629d25a",
@@ -4342,9 +4336,15 @@ window.GLOBE_ATHLETE_ROSTER = [
     "name": "Kurt Gottfried",
     "year": "Sr",
     "gender": "Male",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": []
+    "sports": [
+      "Tennis",
+      "Esports"
+    ],
+    "active": true,
+    "rosterSeasons": [
+      "Tennis",
+      "Esports"
+    ]
   },
   {
     "id": "bca4f713-b54b-4e8a-8c67-9d917b1d89ed",
