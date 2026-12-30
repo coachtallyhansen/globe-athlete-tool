@@ -30,3 +30,13 @@ test('roster-only participation lists all current sports and accepts supported i
  assert.deepEqual(sportNames(['🏃‍♀️','⚽️','Unknown','Swim']),['Cross Country','Soccer','Swim']);
  assert.deepEqual(Object.keys(sportIcons).flatMap(name=>sportNames([sportIcons[name]])),Object.keys(sportIcons));
 });
+
+
+test('verified preferred name retains both profile IDs and all current sports after reconciliation',()=>{
+ const active={...identity,active:true,name:'Sample Student',aliases:['Samuel Student'],sourceIds:['21594e3d-2953-48ae-9748-e58af5f6c3a4'],sports:['Volleyball','Soccer','Tennis','Track & Field'],baselineSports:['Volleyball','Soccer','Tennis']};
+ const [a]=combine([chart],[active]);
+ assert.deepEqual(a.sports,active.sports);
+ assert.deepEqual(a.aliases,['Samuel Student']);
+ assert.equal(require('../athlete-roster.js').byId([a],active.sourceIds[0]),a);
+ assert.equal(a.sportBonus,.3);
+});

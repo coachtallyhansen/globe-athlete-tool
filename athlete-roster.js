@@ -112,12 +112,12 @@
      if(verified.length===1&&(matches.length===1||verified[0].athleteId===a.id)){
        const r=verified[0],i=rows.indexOf(r);
        if(!result[i].athleteId||result[i].athleteId===a.id)
-         result[i]={...r,athleteId:a.id,sports:participation(a,r,snapshot),currentRoster:a.active===true};
+         result[i]={...r,athleteId:a.id,sports:participation(a,r,snapshot),currentRoster:a.active===true,aliases:a.aliases||[],sourceIds:[...new Set([...(r.sourceIds||[]),...(a.sourceIds||[])])]};
      }else if(!matches.length&&a.active!==false){
        result.push({id:a.id,athleteId:a.id,name:a.name,rosterOnly:true,
          year:['Fr','So','Jr','Sr'].includes(a.year)?a.year:'',
          gender:['Male','Female'].includes(a.gender)?a.gender:'',
-         sports:[...new Set(sportNames(a.sports))],currentRoster:a.active===true,
+         sports:[...new Set(sportNames(a.sports))],currentRoster:a.active===true,aliases:a.aliases||[],sourceIds:a.sourceIds||[],
          lifts:{},tests:{}});
      }
    }

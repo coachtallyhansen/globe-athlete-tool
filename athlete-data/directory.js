@@ -1,6 +1,6 @@
-// GHS 2026-27 roster (December 7 export), reconciled against the current training chart.
-// Only name, grade, gender, current sports, and public profile identity are included.
-// Later coach-approved changes to the live sheet are applied relative to the saved chart baseline.
+// GHS 2026-27 roster, reconciled with the live training chart on 2026-12-29.
+// Current sports determine participation. The three sheet slots determine the official +0.1 per season bonus.
+// Verified roster preferred names link to training rows; prior profile IDs remain available.
 window.GLOBE_ATHLETE_ROSTER = [
   {
     "id": "cae49fc8-bb53-4a89-b88e-dd4eee95ba19",
@@ -65,7 +65,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-51",
     "baselineSports": [
-      "Volleyball"
+      "Softball"
     ]
   },
   {
@@ -130,7 +130,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-53",
     "baselineSports": [
-      "Cheer",
       "Basketball"
     ]
   },
@@ -148,9 +147,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-13",
     "baselineSports": [
-      "Volleyball",
-      "Soccer",
-      "Track & Field"
+      "Soccer"
     ]
   },
   {
@@ -167,7 +164,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-54",
     "baselineSports": [
-      "Volleyball",
       "Soccer"
     ]
   },
@@ -188,7 +184,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-17",
     "baselineSports": [
       "Football",
-      "Wrestling",
       "Baseball"
     ]
   },
@@ -248,8 +243,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "female-15",
     "baselineSports": [
       "Volleyball",
-      "Wrestling",
-      "Track & Field"
+      "Wrestling"
     ]
   },
   {
@@ -280,7 +274,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rowId": "male-19",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer",
+      "Tennis"
+    ]
   },
   {
     "id": "c909bc5c-f3b3-43f0-a09d-7a119e5fc92b",
@@ -469,7 +466,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Esports"
     ],
     "rowId": "male-288",
-    "baselineSports": []
+    "baselineSports": [
+      "Esports"
+    ]
   },
   {
     "id": "0d1bce6e-b0e1-41f1-9cde-60064a9591e0",
@@ -502,6 +501,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-134",
     "baselineSports": [
+      "Football",
       "Basketball",
       "Track & Field"
     ]
@@ -519,7 +519,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Volleyball"
     ],
     "rowId": "female-57",
-    "baselineSports": []
+    "baselineSports": [
+      "Volleyball"
+    ]
   },
   {
     "id": "9b321dbb-f0cb-428a-9f59-db95b14da437",
@@ -535,7 +537,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-27",
     "baselineSports": [
-      "Football"
+      "Track & Field"
     ]
   },
   {
@@ -555,7 +557,7 @@ window.GLOBE_ATHLETE_ROSTER = [
   },
   {
     "id": "5d292ab5-c63f-4653-aae1-65622d7ba192",
-    "name": "Alexander Clark",
+    "name": "Alex Clark",
     "year": "So",
     "gender": "Male",
     "active": true,
@@ -565,6 +567,18 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Golf"
     ],
     "rosterSeasons": [
+      "Swim",
+      "Soccer",
+      "Golf"
+    ],
+    "aliases": [
+      "Alexander Clark"
+    ],
+    "sourceIds": [
+      "000ca9d0-92dc-41f5-97e4-b61b7237e520"
+    ],
+    "rowId": "male-198",
+    "baselineSports": [
       "Swim",
       "Soccer",
       "Golf"
@@ -584,8 +598,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-199",
     "baselineSports": [
-      "Football",
-      "Wrestling"
+      "Football"
     ]
   },
   {
@@ -601,7 +614,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Cross Country"
     ],
     "rowId": "male-29",
-    "baselineSports": []
+    "baselineSports": [
+      "Cross Country"
+    ]
   },
   {
     "id": "a2a87787-270e-4634-9a01-3dcb14a69c08",
@@ -616,7 +631,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer"
     ],
     "rowId": "female-17",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer"
+    ]
   },
   {
     "id": "a88cf69a-75ba-404f-829b-fd6faf9e61c1",
@@ -637,7 +654,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-30",
     "baselineSports": [
       "Football",
-      "Soccer"
+      "Soccer",
+      "Track & Field"
     ]
   },
   {
@@ -670,7 +688,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "female-128",
-    "baselineSports": []
+    "baselineSports": [
+      "Track & Field"
+    ]
   },
   {
     "id": "c2e96bd6-5510-452d-84dc-0f9e938ca255",
@@ -706,7 +726,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-31",
     "baselineSports": [
       "Football",
-      "Baseball"
+      "Golf"
     ]
   },
   {
@@ -726,7 +746,7 @@ window.GLOBE_ATHLETE_ROSTER = [
   },
   {
     "id": "46c6a685-5844-4dea-8251-1f397e89eed5",
-    "name": "Soleil-Lever D'Avignon",
+    "name": "Soleil D'Avignon",
     "year": "Jr",
     "gender": "Female",
     "active": true,
@@ -736,6 +756,18 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rosterSeasons": [
+      "Volleyball",
+      "Basketball",
+      "Track & Field"
+    ],
+    "aliases": [
+      "Soleil-Lever D'Avignon"
+    ],
+    "sourceIds": [
+      "59c35f0e-1248-472b-b63a-9f68441f917d"
+    ],
+    "rowId": "female-60",
+    "baselineSports": [
       "Volleyball",
       "Basketball",
       "Track & Field"
@@ -760,7 +792,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-32",
     "baselineSports": [
       "Football",
-      "Soccer"
+      "Soccer",
+      "Track & Field"
     ]
   },
   {
@@ -851,7 +884,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Golf"
     ],
     "rowId": "male-289",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Track & Field"
+    ]
   },
   {
     "id": "3d2a7686-debb-448b-94cf-191498eae7c1",
@@ -948,7 +984,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-34",
     "baselineSports": [
       "Cross Country",
-      "Basketball",
       "Track & Field"
     ]
   },
@@ -1076,9 +1111,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-204",
     "baselineSports": [
-      "Cross Country",
+      "Football",
       "Soccer",
-      "Track & Field"
+      "Tennis"
     ]
   },
   {
@@ -1211,7 +1246,7 @@ window.GLOBE_ATHLETE_ROSTER = [
   },
   {
     "id": "f33b39e3-52bd-4d8c-90bf-9fb0aad093ec",
-    "name": "Antonella Franco",
+    "name": "Nella Franco",
     "year": "Sr",
     "gender": "Female",
     "active": true,
@@ -1220,6 +1255,18 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rosterSeasons": [
+      "Cheer",
+      "Cheer",
+      "Softball"
+    ],
+    "aliases": [
+      "Antonella Franco"
+    ],
+    "sourceIds": [
+      "1ff19612-6cc9-4dbf-9d65-bc3ef9cf0740"
+    ],
+    "rowId": "female-22",
+    "baselineSports": [
       "Cheer",
       "Cheer",
       "Softball"
@@ -1262,7 +1309,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-290",
-    "baselineSports": []
+    "baselineSports": [
+      "Basketball",
+      "Baseball"
+    ]
   },
   {
     "id": "dab29e5e-cb7c-47ad-af15-4ff9b3d4a649",
@@ -1337,7 +1387,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rowId": "male-291",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Wrestling"
+    ]
   },
   {
     "id": "88af40ca-1f7c-42e1-945a-57a39d05ecb8",
@@ -1352,7 +1405,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Football"
     ],
     "rowId": "male-292",
-    "baselineSports": []
+    "baselineSports": [
+      "Football"
+    ]
   },
   {
     "id": "5008fea7-a59a-407e-a463-7599bda7242e",
@@ -1381,7 +1436,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-24",
     "baselineSports": [
-      "Tennis"
+      "Swim"
     ]
   },
   {
@@ -1397,7 +1452,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim"
     ],
     "rowId": "female-129",
-    "baselineSports": []
+    "baselineSports": [
+      "Swim"
+    ]
   },
   {
     "id": "97571299-0ffc-4095-9dea-6dd4f1b9ca87",
@@ -1457,7 +1514,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rowId": "male-294",
-    "baselineSports": []
+    "baselineSports": [
+      "Wrestling"
+    ]
   },
   {
     "id": "8e168ce2-30b3-4975-9105-129d5c40dccd",
@@ -1594,7 +1653,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rowId": "male-48",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Wrestling"
+    ]
   },
   {
     "id": "9ac92468-f7f1-4a7f-860c-a3300e9a291e",
@@ -1644,7 +1706,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-50",
     "baselineSports": [
-      "Cross Country"
+      "Swim"
     ]
   },
   {
@@ -1661,7 +1723,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-208",
     "baselineSports": [
-      "Baseball"
+      "Swim"
     ]
   },
   {
@@ -1720,7 +1782,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-26",
     "baselineSports": [
-      "Cheer",
+      "Soccer",
       "Softball"
     ]
   },
@@ -1739,7 +1801,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rowId": "female-107",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer",
+      "Softball"
+    ]
   },
   {
     "id": "cef283db-06b8-434d-b58c-fbbed76b2baf",
@@ -1807,7 +1872,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-212",
-    "baselineSports": []
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Baseball"
+    ]
   },
   {
     "id": "5c92b788-47a7-4fff-a47a-e1df549b68de",
@@ -1828,7 +1897,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-213",
-    "baselineSports": []
+    "baselineSports": [
+      "Swim",
+      "Soccer",
+      "Baseball"
+    ]
   },
   {
     "id": "23b4f8b1-03f0-4af9-8db8-d8e84013bcbc",
@@ -1930,7 +2003,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-214",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer",
+      "Track & Field"
+    ]
   },
   {
     "id": "7aee0360-1983-4bb2-bd3b-83991c3e448b",
@@ -1991,7 +2067,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-28",
     "baselineSports": [
-      "Volleyball"
+      "Basketball",
+      "Softball"
     ]
   },
   {
@@ -2067,6 +2144,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "female-108",
     "baselineSports": [
       "Volleyball",
+      "Soccer",
       "Track & Field"
     ]
   },
@@ -2167,8 +2245,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-148",
     "baselineSports": [
       "Football",
-      "Wrestling",
-      "Baseball"
+      "Wrestling"
     ]
   },
   {
@@ -2186,7 +2263,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rowId": "male-295",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Wrestling"
+    ]
   },
   {
     "id": "ce733557-6e5e-4e6e-a894-5a89efd0a7d2",
@@ -2224,7 +2304,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rowId": "male-296",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Wrestling",
+      "Baseball"
+    ]
   },
   {
     "id": "b17066d4-8430-4a2e-847f-8ddba6fdf401",
@@ -2255,8 +2339,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-71",
     "baselineSports": [
-      "Cheer",
-      "Pom"
+      "Cheer"
     ]
   },
   {
@@ -2295,7 +2378,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-216",
     "baselineSports": [
       "Football",
-      "Basketball",
+      "Wrestling",
       "Track & Field"
     ]
   },
@@ -2328,7 +2411,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-72",
     "baselineSports": [
-      "Basketball"
+      "Basketball",
+      "Golf"
     ]
   },
   {
@@ -2384,7 +2468,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-30",
     "baselineSports": [
-      "Cheer"
+      "Soccer"
     ]
   },
   {
@@ -2431,7 +2515,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-33",
     "baselineSports": [
-      "Volleyball"
+      "Volleyball",
+      "Tennis"
     ]
   },
   {
@@ -2448,7 +2533,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-62",
     "baselineSports": [
-      "Swim",
       "Soccer"
     ]
   },
@@ -2495,7 +2579,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim"
     ],
     "rowId": "female-74",
-    "baselineSports": []
+    "baselineSports": [
+      "Swim"
+    ]
   },
   {
     "id": "1a9a2edc-f134-4dc5-9fc5-f738efb87a18",
@@ -2681,7 +2767,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-76",
     "baselineSports": [
-      "Volleyball"
+      "Volleyball",
+      "Basketball"
     ]
   },
   {
@@ -2715,7 +2802,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-111",
     "baselineSports": [
-      "Volleyball"
+      "Cross Country",
+      "Basketball",
+      "Softball"
     ]
   },
   {
@@ -2775,6 +2864,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-65",
     "baselineSports": [
+      "Soccer",
       "Track & Field"
     ]
   },
@@ -2793,7 +2883,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-301",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer",
+      "Track & Field"
+    ]
   },
   {
     "id": "deb97f6d-02c4-4d60-86b3-2dcccdac4023",
@@ -2814,7 +2907,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-67",
     "baselineSports": [
       "Football",
-      "Baseball"
+      "Basketball",
+      "Track & Field"
     ]
   },
   {
@@ -2848,8 +2942,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-77",
     "baselineSports": [
-      "Volleyball",
-      "Basketball",
+      "Swim",
+      "Soccer",
       "Tennis"
     ]
   },
@@ -2935,7 +3029,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rowId": "male-158",
-    "baselineSports": []
+    "baselineSports": [
+      "Basketball"
+    ]
   },
   {
     "id": "be473a99-98ac-41cb-af8c-aa055efa64f8",
@@ -2954,7 +3050,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-302",
-    "baselineSports": []
+    "baselineSports": [
+      "Basketball",
+      "Baseball"
+    ]
   },
   {
     "id": "b8ead412-df6c-4aed-b363-5ed1e042117a",
@@ -2972,6 +3071,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-69",
     "baselineSports": [
+      "Basketball",
       "Golf"
     ]
   },
@@ -3051,7 +3151,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-78",
     "baselineSports": [
-      "Soccer"
+      "Swim"
     ]
   },
   {
@@ -3091,7 +3191,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rowId": "female-113",
-    "baselineSports": []
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Softball"
+    ]
   },
   {
     "id": "06d5cb80-6aa1-4f86-b5c7-f2aca402d20b",
@@ -3107,8 +3211,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-74",
     "baselineSports": [
-      "Basketball",
-      "Baseball"
+      "Basketball"
     ]
   },
   {
@@ -3127,9 +3230,8 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-162",
     "baselineSports": [
-      "Football",
-      "Soccer",
-      "Golf"
+      "Swim",
+      "Esports"
     ]
   },
   {
@@ -3166,6 +3268,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "rowId": "male-163",
     "baselineSports": [
       "Football",
+      "Basketball",
       "Track & Field"
     ]
   },
@@ -3200,7 +3303,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-37",
     "baselineSports": [
-      "Swim"
+      "Swim",
+      "Soccer",
+      "Tennis"
     ]
   },
   {
@@ -3235,7 +3340,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Track & Field"
     ],
     "rowId": "male-224",
-    "baselineSports": []
+    "baselineSports": [
+      "Soccer",
+      "Baseball"
+    ]
   },
   {
     "id": "fd7f9c1a-9c6b-48db-a5af-6b61904c7ce8",
@@ -3311,6 +3419,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-77",
     "baselineSports": [
+      "Football",
       "Soccer"
     ]
   },
@@ -3328,8 +3437,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-166",
     "baselineSports": [
-      "Football",
-      "Soccer"
+      "Football"
     ]
   },
   {
@@ -3365,6 +3473,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-81",
     "baselineSports": [
+      "Swim",
       "Soccer",
       "Tennis"
     ]
@@ -3400,7 +3509,9 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-167",
     "baselineSports": [
-      "Football"
+      "Football",
+      "Wrestling",
+      "Baseball"
     ]
   },
   {
@@ -3510,7 +3621,11 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Golf"
     ],
     "rowId": "male-303",
-    "baselineSports": []
+    "baselineSports": [
+      "Cross Country",
+      "Basketball",
+      "Golf"
+    ]
   },
   {
     "id": "e6322a72-018f-463d-abee-56c582eec4a3",
@@ -3525,7 +3640,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Basketball"
     ],
     "rowId": "female-82",
-    "baselineSports": []
+    "baselineSports": [
+      "Basketball"
+    ]
   },
   {
     "id": "059b13fc-4769-430e-a244-33b363e67f0a",
@@ -3541,8 +3658,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-41",
     "baselineSports": [
-      "Volleyball",
-      "Tennis"
+      "Volleyball"
     ]
   },
   {
@@ -3619,7 +3735,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-170",
     "baselineSports": [
-      "Football"
+      "Soccer"
     ]
   },
   {
@@ -3637,7 +3753,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Baseball"
     ],
     "rowId": "male-229",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Baseball"
+    ]
   },
   {
     "id": "f44d53db-0525-4d9f-8277-0f494b8b4fbd",
@@ -3732,7 +3851,9 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Tennis"
     ],
     "rowId": "male-86",
-    "baselineSports": []
+    "baselineSports": [
+      "Tennis"
+    ]
   },
   {
     "id": "b9058bc6-3c8c-449a-944d-6b8f5ae0c005",
@@ -3762,7 +3883,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Wrestling"
     ],
     "rowId": "male-87",
-    "baselineSports": []
+    "baselineSports": [
+      "Football",
+      "Wrestling"
+    ]
   },
   {
     "id": "d8964636-1035-40e8-badd-d66347e72b69",
@@ -3780,7 +3904,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "male-88",
     "baselineSports": [
-      "Football",
+      "Cross Country",
       "Track & Field"
     ]
   },
@@ -3888,11 +4012,13 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Golf"
     ],
     "rowId": "male-304",
-    "baselineSports": []
+    "baselineSports": [
+      "Golf"
+    ]
   },
   {
     "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
-    "name": "Kaycee-Lynn Westbrook",
+    "name": "Kaycee Westbrook",
     "year": "Jr",
     "gender": "Female",
     "active": true,
@@ -3901,6 +4027,17 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Soccer"
     ],
     "rosterSeasons": [
+      "Swim",
+      "Soccer"
+    ],
+    "aliases": [
+      "Kaycee-Lynn Westbrook"
+    ],
+    "sourceIds": [
+      "c89c7034-ee00-4702-8c0e-d9b06b17d9b5"
+    ],
+    "rowId": "female-88",
+    "baselineSports": [
       "Swim",
       "Soccer"
     ]
@@ -3920,7 +4057,10 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Softball"
     ],
     "rowId": "female-133",
-    "baselineSports": []
+    "baselineSports": [
+      "Wrestling",
+      "Softball"
+    ]
   },
   {
     "id": "20309a08-16f1-4337-a804-6b24e6e64d5e",
@@ -3990,7 +4130,7 @@ window.GLOBE_ATHLETE_ROSTER = [
   },
   {
     "id": "145820eb-0825-458f-899f-fd4fd5bcb894",
-    "name": "John Wong",
+    "name": "Weston Wong",
     "year": "So",
     "gender": "Male",
     "active": true,
@@ -3998,6 +4138,16 @@ window.GLOBE_ATHLETE_ROSTER = [
       "Swim"
     ],
     "rosterSeasons": [
+      "Swim"
+    ],
+    "aliases": [
+      "John Wong"
+    ],
+    "sourceIds": [
+      "dd5467c2-9ee2-4072-afd6-04bea220cb28"
+    ],
+    "rowId": "male-232",
+    "baselineSports": [
       "Swim"
     ]
   },
@@ -4029,6 +4179,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     ],
     "rowId": "female-89",
     "baselineSports": [
+      "Cheer",
       "Cheer"
     ]
   },
@@ -4059,21 +4210,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     ]
   },
   {
-    "id": "1ff19612-6cc9-4dbf-9d65-bc3ef9cf0740",
-    "name": "Nella Franco",
-    "year": "Sr",
-    "gender": "Female",
-    "rowId": "female-22",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": [
-      "Cheer",
-      "Pom",
-      "Softball"
-    ]
-  },
-  {
     "id": "fcd25e0e-9fd0-43d2-bc1c-6f43d1c15011",
     "name": "Nick Enfield",
     "year": "Sr",
@@ -4085,43 +4221,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     "baselineSports": [
       "Football",
       "Soccer"
-    ]
-  },
-  {
-    "id": "000ca9d0-92dc-41f5-97e4-b61b7237e520",
-    "name": "Alex Clark",
-    "year": "So",
-    "gender": "Male",
-    "rowId": "male-198",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": []
-  },
-  {
-    "id": "dd5467c2-9ee2-4072-afd6-04bea220cb28",
-    "name": "Weston Wong",
-    "year": "So",
-    "gender": "Male",
-    "rowId": "male-232",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": [
-      "Baseball"
-    ]
-  },
-  {
-    "id": "59c35f0e-1248-472b-b63a-9f68441f917d",
-    "name": "Soleil D'Avignon",
-    "year": "Jr",
-    "gender": "Female",
-    "rowId": "female-60",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
     ]
   },
   {
@@ -4217,19 +4316,6 @@ window.GLOBE_ATHLETE_ROSTER = [
     ]
   },
   {
-    "id": "c89c7034-ee00-4702-8c0e-d9b06b17d9b5",
-    "name": "Kaycee Westbrook",
-    "year": "Jr",
-    "gender": "Female",
-    "rowId": "female-88",
-    "sports": [],
-    "active": false,
-    "rosterSeasons": [],
-    "baselineSports": [
-      "Soccer"
-    ]
-  },
-  {
     "id": "fcceeef9-1478-4695-8abb-d32b54bc02f2",
     "name": "Jenica Alvarado-Sanchez",
     "year": "Fr",
@@ -4269,9 +4355,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Baseball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "7c9ecd45-4288-4d0c-8f5e-dad9b6439efe",
@@ -4315,9 +4399,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Cross Country"
-    ]
+    "baselineSports": []
   },
   {
     "id": "c9edd959-6c67-4777-8d49-d23154a7b1e7",
@@ -4361,9 +4443,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Soccer"
-    ]
+    "baselineSports": []
   },
   {
     "id": "30eaa6b3-43b1-4161-a3f1-80ec6eb03586",
@@ -4407,10 +4487,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football",
-      "Golf"
-    ]
+    "baselineSports": []
   },
   {
     "id": "8eb00c2a-f497-4814-b436-2b2024ddd091",
@@ -4443,11 +4520,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football",
-      "Basketball",
-      "Baseball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "0534a1e3-3aed-4978-b0b9-b417c14b0c8b",
@@ -4480,9 +4553,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "2d6293e5-1d2d-414d-a5fe-5ea958f013b8",
@@ -4515,10 +4586,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Wrestling",
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "63a8602e-7bda-4e00-97fc-b432e356ca0b",
@@ -4540,9 +4608,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football"
-    ]
+    "baselineSports": []
   },
   {
     "id": "4f71537e-f5ce-44a7-bc78-e541a39be9cf",
@@ -4553,9 +4619,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football"
-    ]
+    "baselineSports": []
   },
   {
     "id": "712112cd-e4d2-42fb-a302-421a7b2bc233",
@@ -4610,11 +4674,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Cross Country",
-      "Basketball",
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "8904e7db-1241-415b-8828-06d0992439c9",
@@ -4636,10 +4696,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Swim",
-      "Esports"
-    ]
+    "baselineSports": []
   },
   {
     "id": "2319b64e-30f3-4636-9af7-5b9717862f0e",
@@ -4672,9 +4729,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Soccer"
-    ]
+    "baselineSports": []
   },
   {
     "id": "57d83a38-a599-4e7c-821f-cd6b50d374b1",
@@ -4685,9 +4740,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Baseball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "feb9b48a-dca7-40e9-a6d1-501fcd80be2f",
@@ -4720,9 +4773,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football"
-    ]
+    "baselineSports": []
   },
   {
     "id": "2d74f603-bb2a-46ab-8305-8f7f7a2b3414",
@@ -4744,9 +4795,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "c1594d59-f1ae-4ac0-aff6-f9f77cda4f2e",
@@ -4790,9 +4839,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Soccer"
-    ]
+    "baselineSports": []
   },
   {
     "id": "c8132478-576d-4057-a02f-ef4c2ff34f48",
@@ -4847,10 +4894,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Cross Country",
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "ff93f103-a617-47c6-a448-2f8d61acca37",
@@ -4861,9 +4905,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "69066e75-ab62-4048-a308-a864e2dc8fd9",
@@ -4931,9 +4973,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Tennis"
-    ]
+    "baselineSports": []
   },
   {
     "id": "72aacacc-d86c-4283-b655-9771459dca6c",
@@ -4977,9 +5017,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "93744a86-d661-4676-8dff-38ae706da1c4",
@@ -5056,9 +5094,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Football"
-    ]
+    "baselineSports": []
   },
   {
     "id": "99dcba01-c9ca-4470-91d1-645c0cccedbb",
@@ -5300,9 +5336,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "3ae0926f-c410-48f0-b7bd-ca717b005033",
@@ -5379,9 +5413,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "2c1c943d-fd1a-4f85-8f5e-6b1d63f8a0d7",
@@ -5392,9 +5424,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Softball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "6f4cb346-5370-4a89-b0bb-5c42f6493c0d",
@@ -5416,9 +5446,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "902c4bb4-df6e-4a4c-b2c4-3495488c19c6",
@@ -5477,10 +5505,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball",
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "27ec16a4-8dab-4984-8677-f471fad2ab62",
@@ -5491,9 +5516,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Tennis"
-    ]
+    "baselineSports": []
   },
   {
     "id": "46af8db0-710b-4c56-9576-050f099ae745",
@@ -5504,10 +5527,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball",
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "60dabf11-d78c-407f-8d7d-4250b3ee7416",
@@ -5518,9 +5538,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Cheer"
-    ]
+    "baselineSports": []
   },
   {
     "id": "023e22d0-e858-4c30-b645-8f39e056ed6f",
@@ -5531,9 +5549,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "590cc26a-eed4-4625-985e-3570f8af1aa3",
@@ -5555,9 +5571,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "5b13f880-99ce-403e-ab29-49bb76eb96c0",
@@ -5568,10 +5582,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball",
-      "Softball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "02db1519-f867-4e5a-974b-783e3254b751",
@@ -5582,9 +5593,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "0e86447a-1c3c-4a4b-b08d-c531f6b24e8f",
@@ -5595,9 +5604,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "875927e9-fe5d-46be-848e-9e3ebb1b0058",
@@ -5608,9 +5615,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "90bf9256-78ab-4262-97e1-acd0c649bbd2",
@@ -5632,9 +5637,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "f5456096-a5f7-40a1-a9b3-7158294fdd33",
@@ -5645,9 +5648,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Softball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "1d6bb7aa-7743-42bb-b1ca-41b5d8a2703f",
@@ -5691,9 +5692,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "e3d8c663-eeee-4121-84c6-e3c6cf95b5d4",
@@ -5715,9 +5714,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "fbc2c95a-a38e-4eb3-9672-96d57e06345c",
@@ -5728,9 +5725,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Basketball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "779e9a40-7d0d-4236-9141-895aa31ba338",
@@ -5774,9 +5769,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "47d7e639-1665-4914-a0ec-81143abf8cfe",
@@ -5787,11 +5780,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball",
-      "Basketball",
-      "Softball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "8f99c396-16df-4db4-8bc3-72d97637f635",
@@ -5802,9 +5791,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball"
-    ]
+    "baselineSports": []
   },
   {
     "id": "30bb6258-9648-429f-a3fc-489566ac3a08",
@@ -5826,11 +5813,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Volleyball",
-      "Soccer",
-      "Track & Field"
-    ]
+    "baselineSports": []
   },
   {
     "id": "ef1927b1-f3e2-4aca-9c27-ba40fd72ff5d",
@@ -5863,10 +5846,7 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": false,
     "sports": [],
     "rosterSeasons": [],
-    "baselineSports": [
-      "Cheer",
-      "Cheer"
-    ]
+    "baselineSports": []
   },
   {
     "id": "982e7a5c-5b94-4e91-82fd-ac8bfa300d15",

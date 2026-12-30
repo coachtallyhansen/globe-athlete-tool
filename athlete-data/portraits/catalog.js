@@ -65,14 +65,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "file": "e769d9fd638251957114bb25c54a6c02.webp"
   },
   {
-    "id": "1ff19612-6cc9-4dbf-9d65-bc3ef9cf0740",
-    "name": "Nella Franco",
-    "year": "Sr",
-    "gender": "Female",
-    "sport": "Cheer",
-    "file": "6e8baac94bc01cf194f05f07ff6d42e1.webp"
-  },
-  {
     "id": "28f9a463-6025-43d7-a95d-31e2b9cf65b0",
     "name": "Maya Horta",
     "year": "Sr",
@@ -521,14 +513,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "file": "95fb1824fa518cf05b7a8eff388bbf80.webp"
   },
   {
-    "id": "000ca9d0-92dc-41f5-97e4-b61b7237e520",
-    "name": "Alex Clark",
-    "year": "So",
-    "gender": "Male",
-    "sport": "Swim",
-    "file": "19818b20e13bba714e810c3f0d40d8fb.webp"
-  },
-  {
     "id": "2e02d803-dcb5-43e0-8176-0c75d6555cd5",
     "name": "Teairsa Ellis",
     "year": "Sr",
@@ -617,28 +601,12 @@ window.GLOBE_APPROVED_PHOTOS = [
     "file": "4de02cb0d2276dc5d4f50ebc23129537.webp"
   },
   {
-    "id": "dd5467c2-9ee2-4072-afd6-04bea220cb28",
-    "name": "Weston Wong",
-    "year": "So",
-    "gender": "Male",
-    "sport": "Swim",
-    "file": "15d419faf04bad67f46b3fdde690c05d.webp"
-  },
-  {
     "id": "00f1e376-4a95-49fa-afee-83b68b709028",
     "name": "Caylee Casillas",
     "year": "Jr",
     "gender": "Female",
     "sport": "Volleyball",
     "file": "dbae505614b4a21b02a5c39558ade992.webp"
-  },
-  {
-    "id": "59c35f0e-1248-472b-b63a-9f68441f917d",
-    "name": "Soleil D'Avignon",
-    "year": "Jr",
-    "gender": "Female",
-    "sport": "Volleyball",
-    "file": "85c63d4dfe78a5bdabde66a41726cdc9.webp"
   },
   {
     "id": "796eabd9-0df7-496a-9c23-4e320d003581",
@@ -817,14 +785,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "file": "9d07ea065380f4e7dfc70f0eb8f79257.webp"
   },
   {
-    "id": "59c35f0e-1248-472b-b63a-9f68441f917d",
-    "name": "Soleil D'Avignon",
-    "year": "Jr",
-    "gender": "Female",
-    "sport": "Basketball",
-    "file": "16c69de73af61b6cbf203b4f27b3f3af.webp"
-  },
-  {
     "id": "5b680e3e-c729-4208-af62-b38e16d02dc4",
     "name": "Matthew Bollinger",
     "year": "Sr",
@@ -839,14 +799,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Female",
     "sport": "Swim",
     "file": "543f978fcd9bc5b1b818a441803e9d35.webp"
-  },
-  {
-    "id": "c89c7034-ee00-4702-8c0e-d9b06b17d9b5",
-    "name": "Kaycee Westbrook",
-    "year": "Jr",
-    "gender": "Female",
-    "sport": "Swim",
-    "file": "3858675d67dc94a99eddc50d66a03788.webp"
   },
   {
     "id": "f099c99d-1b5d-4379-aa75-595499074928",
@@ -1671,16 +1623,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "position": "center top"
   },
   {
-    "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
-    "name": "Kaycee-Lynn Westbrook",
-    "year": "Jr",
-    "gender": "Female",
-    "sport": "Swim",
-    "sourceYear": 2026,
-    "file": "41eddc65feffd6988b13cf10704c3e62.webp",
-    "position": "center top"
-  },
-  {
     "id": "7a03c40e-d0d7-4bfa-8848-a0511c51aed2",
     "name": "Aarvi Desai",
     "year": "Jr",
@@ -1768,16 +1710,6 @@ window.GLOBE_APPROVED_PHOTOS = [
     "sport": "Football",
     "sourceYear": 2026,
     "file": "2e87260ffedf3e715b166ba18886d73e.webp",
-    "position": "center top"
-  },
-  {
-    "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
-    "name": "Kaycee-Lynn Westbrook",
-    "year": "Jr",
-    "gender": "Female",
-    "sport": "Soccer",
-    "sourceYear": 2025,
-    "file": "5d24bc994b78b6b788b002f3db0a1df4.webp",
     "position": "center top"
   },
   {
@@ -2248,6 +2180,66 @@ window.GLOBE_APPROVED_PHOTOS = [
     "sport": "Volleyball",
     "sourceYear": 2025,
     "file": "ce96cd4f87511dd881cd160c6bf5d2d7.webp",
+    "position": "center top"
+  },
+  {
+    "id": "5d292ab5-c63f-4653-aae1-65622d7ba192",
+    "name": "Alex Clark",
+    "year": "So",
+    "gender": "Male",
+    "sport": "Swim",
+    "file": "19818b20e13bba714e810c3f0d40d8fb.webp"
+  },
+  {
+    "id": "145820eb-0825-458f-899f-fd4fd5bcb894",
+    "name": "Weston Wong",
+    "year": "So",
+    "gender": "Male",
+    "sport": "Swim",
+    "file": "15d419faf04bad67f46b3fdde690c05d.webp"
+  },
+  {
+    "id": "f33b39e3-52bd-4d8c-90bf-9fb0aad093ec",
+    "name": "Nella Franco",
+    "year": "Sr",
+    "gender": "Female",
+    "sport": "Cheer",
+    "file": "6e8baac94bc01cf194f05f07ff6d42e1.webp"
+  },
+  {
+    "id": "46c6a685-5844-4dea-8251-1f397e89eed5",
+    "name": "Soleil D'Avignon",
+    "year": "Jr",
+    "gender": "Female",
+    "sport": "Volleyball",
+    "file": "85c63d4dfe78a5bdabde66a41726cdc9.webp"
+  },
+  {
+    "id": "46c6a685-5844-4dea-8251-1f397e89eed5",
+    "name": "Soleil D'Avignon",
+    "year": "Jr",
+    "gender": "Female",
+    "sport": "Basketball",
+    "file": "16c69de73af61b6cbf203b4f27b3f3af.webp"
+  },
+  {
+    "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
+    "name": "Kaycee Westbrook",
+    "year": "Jr",
+    "gender": "Female",
+    "sport": "Swim",
+    "sourceYear": 2026,
+    "file": "41eddc65feffd6988b13cf10704c3e62.webp",
+    "position": "center top"
+  },
+  {
+    "id": "bc1e7e09-d625-4413-85e7-05e785c37a04",
+    "name": "Kaycee Westbrook",
+    "year": "Jr",
+    "gender": "Female",
+    "sport": "Soccer",
+    "sourceYear": 2025,
+    "file": "5d24bc994b78b6b788b002f3db0a1df4.webp",
     "position": "center top"
   }
 ];
