@@ -12,17 +12,18 @@
   function choices(a, roster, catalog, legacy) {
     if (!a || !a.name || roster.filter(r => r.id === a.id).length !== 1 ||
         roster.filter(r => normalize(r.name) === normalize(a.name)).length !== 1) return [];
+    const active = new Set((a.sports||[]).map(sportName));
     const result = new Map();
     const matches = catalog.filter(p => (p.id === a.id || (a.athleteId && p.id === a.athleteId)) && p.gender === a.gender &&
       p.year === a.year && normalize(p.name) === normalize(a.name) &&
-      p.sport && /^[a-f0-9]{32}\.webp$/.test(p.file));
+      p.sport && active.has(p.sport) && /^[a-f0-9]{32}\.webp$/.test(p.file));
     for (const p of matches) {
       if (matches.filter(q => q.sport === p.sport).length !== 1) continue;
-      result.set(p.sport, {sport:p.sport, url:'athlete-data/portraits/' + p.file});
+      result.set(p.sport, {sport:p.sport, sourceYear:p.sourceYear, url:'athlete-data/portraits/' + p.file});
     }
     for (const p of legacy) {
       const sport = sportName(p.sport);
-      if (!result.has(sport)) result.set(sport, {...p, sport});
+      if (active.has(sport) && !result.has(sport)) result.set(sport, {...p, sport});
     }
     const primary = sportName(a.primarySport || a.primarySportIcon);
     const list = [...result.values()];
@@ -90,7 +91,7 @@
       }
       const badge = document.createElement('span');
       badge.className = 'photoSport';
-      badge.textContent = current.sport;
+      badge.textContent = current.sport + (current.sourceYear && current.sourceYear < 2026 ? ' · '+current.sourceYear+'–'+String(current.sourceYear+1).slice(-2) : '');
       hero.append(badge);
       hero.style.backgroundImage = 'linear-gradient(transparent 58%,rgba(9,9,9,.68)),url("'+current.url+'")';
       hero.style.backgroundSize = '100% 100%,'+(current.size || 'cover');

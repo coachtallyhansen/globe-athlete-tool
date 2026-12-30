@@ -4,8 +4,8 @@
  const key=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}]/gu,'');
  const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id);
  const validName=name=>typeof name==='string'&&name.length<=100&&/^[\p{L}][\p{L}\p{M}’'. -]+ [\p{L}][\p{L}\p{M}’'. -]*$/u.test(name);
- // A photo is a viewing option. Only chart entries or the standalone
- // roster supply participation. Keep repeated seasons for the bonus.
+ // The current-year roster is the participation source. Scores and the official bonus
+ // still come from the training chart. Photos never determine participation.
  const sportIcons={
    Football:'🏈',Volleyball:'🏐','Cross Country':'🏃',Swim:'🏊',Cheer:'📣',Esports:'🎮',
    Basketball:'🏀',Wrestling:'🤼',Soccer:'⚽',Pom:'💃',Baseball:'⚾',Softball:'🥎',
@@ -18,7 +18,7 @@
      const s=String(value||'').trim().replace(/[\uFE0E\uFE0F]/g,'');
      if(s==='🏃‍♂'||s==='🏃‍♀')return 'Cross Country';
      return sportsByIcon.get(s)||(Object.hasOwn(sportIcons,s)?s:'');
-   }).filter(Boolean).slice(0,3);
+   }).filter(Boolean);
  }
  function filename(value){
    const stem=String(value).normalize('NFC').replace(/\.(jpe?g|webp|png|heic)$/i,'')
@@ -75,6 +75,19 @@
    }
    return result;
  }
+ function participation(a,row,snapshot){
+   if(typeof a.active!=='boolean')return row.sports||[];
+   let sports=[...new Set(sportNames(a.sports))];
+   // The roster is authoritative at import. Honor subsequent approved chart updates
+   // without reintroducing old, unchanged chart sports or changing the official score.
+   if(!snapshot&&Array.isArray(a.baselineSports)){
+     const baseline=new Set(sportNames(a.baselineSports));
+     const now=new Set(sportNames(row.scoredSports||row.sports));
+     sports=sports.filter(s=>!baseline.has(s)||now.has(s));
+     for(const s of now)if(!baseline.has(s)&&!sports.includes(s))sports.push(s);
+   }
+   return sports;
+ }
  function combine(rows,roster,snapshot=false){
    // Missing strength is unavailable, never a zero. Raw performances remain valid.
    rows=rows.map(row=>{
@@ -94,17 +107,17 @@
         !a.sports.every(s=>typeof s==='string'&&/^[a-z &-]{2,40}$/i.test(s)))continue;
      seen.add(a.id);
      const matches=rows.filter(r=>key(r.name)===key(a.name)||r.athleteId===a.id);
-     const verified=matches.filter(r=>link(r,a)||(snapshot&&a.rowId&&!r.athleteId&&
-       r.name===a.name&&r.year===a.year&&r.gender===a.gender));
+     const verified=matches.filter(r=>link(r,a)||(!r.athleteId&&matches.length===1&&
+       key(r.name)===key(a.name)&&r.year===a.year&&r.gender===a.gender));
      if(verified.length===1&&(matches.length===1||verified[0].athleteId===a.id)){
        const r=verified[0],i=rows.indexOf(r);
        if(!result[i].athleteId||result[i].athleteId===a.id)
-         result[i]={...r,athleteId:a.id};
-     }else if(!matches.length){
+         result[i]={...r,athleteId:a.id,sports:participation(a,r,snapshot),currentRoster:a.active===true};
+     }else if(!matches.length&&a.active!==false){
        result.push({id:a.id,athleteId:a.id,name:a.name,rosterOnly:true,
          year:['Fr','So','Jr','Sr'].includes(a.year)?a.year:'',
          gender:['Male','Female'].includes(a.gender)?a.gender:'',
-         sports:[...new Set(sportNames(a.sports))],
+         sports:[...new Set(sportNames(a.sports))],currentRoster:a.active===true,
          lifts:{},tests:{}});
      }
    }
