@@ -1225,13 +1225,11 @@ window.GLOBE_ATHLETE_ROSTER = [
     "active": true,
     "sports": [
       "Swim",
-      "Volleyball",
       "Soccer",
       "Tennis"
     ],
     "rosterSeasons": [
       "Swim",
-      "Volleyball",
       "Soccer",
       "Tennis"
     ],

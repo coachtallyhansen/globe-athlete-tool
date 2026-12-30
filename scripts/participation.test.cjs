@@ -40,3 +40,15 @@ test('verified preferred name retains both profile IDs and all current sports af
  assert.equal(require('../athlete-roster.js').byId([a],active.sourceIds[0]),a);
  assert.equal(a.sportBonus,.3);
 });
+test('only the most recent photo per visible badge is selectable',()=>{
+ const profile={...chart,sports:['Swim','Soccer','Tennis','Volleyball'],scoredSports:['Swim','Soccer','Tennis']};
+ const photo=(sport,sourceYear,digit)=>({...chart,sport,sourceYear,file:digit.repeat(32)+'.webp'});
+ const photos=[photo('Swim',2025,'1'),photo('Swim',2026,'2'),photo('Soccer',2025,'3'),photo('Volleyball',2026,'4')];
+ for(const list of [photos,photos.slice().reverse()]){
+   const shown=choices(profile,[profile],list,[{sport:'Volleyball'},{sport:'Swim'}]);
+   assert.equal(shown.length,2);
+   assert.equal(shown.find(x=>x.sport==='Swim').sourceYear,2026);
+   assert.equal(shown.find(x=>x.sport==='Soccer').sourceYear,2025);
+ }
+ assert.equal(choices(profile,[profile],[...photos,photo('Swim',2026,'5')],[{sport:'Swim'}]).length,1);
+});

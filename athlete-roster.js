@@ -133,6 +133,14 @@
    }
    return result;
  }
- const api={sportIcons,sportNames,key,filename,validName,validId,byId,combine};
+ // Keep the complete registration list for staff. When it exceeds the three
+ // profile slots, prefer the chart's current seasonal choices.
+ function profileSports(a){
+   const active=[...new Set(sportNames(a.sports))];
+   if(active.length<=3)return active;
+   const onChart=sportNames(a.scoredSports).filter(s=>active.includes(s));
+   return [...new Set([...onChart,...active])].slice(0,3);
+ }
+ const api={profileSports,sportIcons,sportNames,key,filename,validName,validId,byId,combine};
  if(typeof module!=='undefined')module.exports=api;else root.AthleteRoster=api;
 })(globalThis);

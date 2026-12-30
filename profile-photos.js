@@ -9,21 +9,32 @@
     '⚽':'Soccer','🏈':'Football','🏃':'Cross Country','🏃‍♂️':'Cross Country','🏃‍♀️':'Cross Country'
   }[value] || value);
 
+  const rosterApi = typeof module !== 'undefined' ? require('./athlete-roster.js') : root.AthleteRoster;
+  const currentYear = 2026;
   function choices(a, roster, catalog, legacy) {
     if (!a || !a.name || roster.filter(r => r.id === a.id).length !== 1 ||
         roster.filter(r => normalize(r.name) === normalize(a.name)).length !== 1) return [];
-    const active = new Set((a.sports||[]).map(sportName));
+    const active = new Set(rosterApi.profileSports(a));
     const result = new Map();
-    const matches = catalog.filter(p => (p.id === a.id || (a.athleteId && p.id === a.athleteId)) && p.gender === a.gender &&
-      p.year === a.year && normalize(p.name) === normalize(a.name) &&
-      p.sport && active.has(p.sport) && /^[a-f0-9]{32}\.webp$/.test(p.file));
-    for (const p of matches) {
-      if (matches.filter(q => q.sport === p.sport).length !== 1) continue;
-      result.set(p.sport, {sport:p.sport, sourceYear:p.sourceYear, position:p.position==='center top'?'center top':undefined, url:'athlete-data/portraits/' + p.file});
+    const latest = new Map();
+    for (const p of catalog) {
+      const sport = sportName(p.sport);
+      const year = p.sourceYear ?? currentYear;
+      if (!(p.id === a.id || (a.athleteId && p.id === a.athleteId)) ||
+          p.gender !== a.gender || p.year !== a.year || normalize(p.name) !== normalize(a.name) ||
+          !active.has(sport) || !Number.isInteger(year) || year > currentYear ||
+          !/^[a-f0-9]{32}\.webp$/.test(p.file)) continue;
+      const old = latest.get(sport);
+      if (!old || year > old.year) latest.set(sport, {year, photo:p});
+      else if (year === old.year && old.photo?.file !== p.file) old.photo = null;
+    }
+    for (const [sport, {year, photo:p}] of latest) {
+      if (!p) continue; // Equal-season conflicts require review.
+      result.set(sport, {sport, sourceYear:year, position:p.position==='center top'?'center top':undefined, url:'athlete-data/portraits/' + p.file});
     }
     for (const p of legacy) {
       const sport = sportName(p.sport);
-      if (active.has(sport) && !result.has(sport)) result.set(sport, {...p, sport});
+      if (active.has(sport) && !latest.has(sport) && !result.has(sport)) result.set(sport, {...p, sport});
     }
     const primary = sportName(a.primarySport || a.primarySportIcon);
     const list = [...result.values()];
@@ -91,7 +102,7 @@
       }
       const badge = document.createElement('span');
       badge.className = 'photoSport';
-      badge.textContent = current.sport + (current.sourceYear && current.sourceYear < 2026 ? ' · '+current.sourceYear+'–'+String(current.sourceYear+1).slice(-2) : '');
+      badge.textContent = current.sport + (current.sourceYear && current.sourceYear < currentYear ? ' · '+current.sourceYear+'–'+String(current.sourceYear+1).slice(-2) : '');
       hero.append(badge);
       hero.style.backgroundImage = 'linear-gradient(transparent 58%,rgba(9,9,9,.68)),url("'+current.url+'")';
       hero.style.backgroundSize = '100% 100%,'+(current.size || 'cover');
