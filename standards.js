@@ -1,4 +1,4 @@
-// The reference guide is static. Nothing selected in it is sent to the score service.
+// The example is local to this dialog. It never reads or updates athlete scores.
 (function(){
   'use strict';
   const tests=[
@@ -6,6 +6,9 @@
     ['Pro agility','sec',true],['40-yard dash','sec',true]
   ];
   const lifts=['Bench press','Back squat','Deadlift','Clean'].map(name=>[name,'lb']);
+  const exampleScores=[5,4,3];
+  const average=exampleScores.reduce((sum,n)=>sum+n,0)/exampleScores.length;
+  const scores=exampleScores.map(n=>n.toFixed(1));
   const modal=document.createElement('dialog');
   modal.id='standards';modal.setAttribute('aria-labelledby','stdTitle');
   modal.innerHTML=`
@@ -21,27 +24,56 @@
     </header>
     <div class="stdBody">
       <p class="stdGuide">Find the highest star rating you reach. Meet or beat the number in that column.</p>
+      <section class="stdGrades">
+        <h3>Academics</h3>
+        <p>Your GPA determines your star rating. A GPA of zero earns zero stars.</p>
+        <div id="stdGrades"></div>
+      </section>
       <section class="stdTests">
         <h3>Athleticism</h3>
-        <p>Higher is better for throws and jumps. Lower is better for times.</p>
+        <p>Average your best star rating for each of the five tests. Higher is better for throws and jumps. Lower is better for times.</p>
         <div id="stdTests"></div>
       </section>
       <section class="stdLifts">
         <div class="stdHeading"><h3>Strength</h3>
           <label>Bodyweight <select id="stdWeight"></select></label>
         </div>
-        <p>Choose a weight class to see the minimum lift for each rating. Strength and overall scores stay blank until bodyweight is recorded.</p>
+        <p>Choose your weight class, then average your best star rating for each of the four lifts. Strength and overall scores stay blank until bodyweight is recorded.</p>
         <div id="stdLifts"></div>
       </section>
-      <section class="stdGrades">
-        <div class="stdHeading"><h3>Academics</h3></div>
-        <div id="stdGrades"></div>
-        <p>A GPA of zero earns zero stars.</p>
+      <section class="stdFormula">
+        <h3>How your overall score works</h3>
+        <p>Add your three scores and divide by three. Each category counts equally. Then add your sport bonus.</p>
+        <p class="stdEquation">(Academics + Athleticism + Strength) ÷ 3<br>+ Sport bonus = Overall score</p>
+        <p><strong>Sport bonus</strong> &nbsp;Earn <b>+0.1</b> for each season you play a sport. Two sports in the same season count once. Playing in all three seasons earns the maximum <b>+0.3</b>.</p>
       </section>
-      <p class="stdFoot">The overall score averages academics, athleticism and strength, then adds 0.1 per sport season, up to 0.3.</p>
+      <section class="stdExample">
+        <h3>Example athlete · Alex</h3>
+        <dl>
+          <div class="stdGrades"><dt>Academics</dt><dd>${scores[0]}</dd></div>
+          <div class="stdTests"><dt>Athleticism</dt><dd>${scores[1]}</dd></div>
+          <div class="stdLifts"><dt>Strength</dt><dd>${scores[2]}</dd></div>
+        </dl>
+        <p class="stdAverage">Average &nbsp; (${scores.join(' + ')}) ÷ 3 = <b>${average.toFixed(1)}</b></p>
+        <p>Change Alex’s seasons to see the sport bonus.</p>
+        <div class="stdSeasons" role="group" aria-label="Alex’s seasons">
+          <label><input type="checkbox" checked>Fall</label>
+          <label><input type="checkbox" checked>Winter</label>
+          <label><input type="checkbox">Spring</label>
+        </div>
+        <output aria-live="polite" aria-atomic="true"></output>
+      </section>
     </div>`;
   document.body.appendChild(modal);
   const get=q=>modal.querySelector(q);
+  const seasons=get('.stdSeasons');
+  function showExample(){
+    const bonus=seasons.querySelectorAll('input:checked').length/10;
+    get('.stdExample output').innerHTML=`
+      <span>Sport bonus <b>+${bonus.toFixed(1)}</b></span>
+      <span>Overall score <b>${average.toFixed(1)} + ${bonus.toFixed(1)} = <strong>${(average+bonus).toFixed(1)}</strong></b></span>`;
+  }
+  seasons.onchange=showExample;
   const weight=get('#stdWeight');
   let group='Male';
   function table(target,caption,labels,values){
@@ -78,6 +110,8 @@
   function open(){
     const id=new URLSearchParams(location.hash.slice(1)).get('athlete');
     const athlete=id&&AthleteRoster.byId(DATA.athletes,id);
+    seasons.querySelectorAll('input').forEach(box=>{box.checked=box.defaultChecked});
+    showExample();
     showGroup(athlete?.gender||document.querySelector('input[name=gender]:checked')?.value);
     modal.showModal();modal.scrollTop=0;
   }

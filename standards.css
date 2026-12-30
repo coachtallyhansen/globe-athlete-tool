@@ -29,8 +29,25 @@ body:has(#standards[open]){overflow:hidden}
 #standards tbody tr+tr>*{border-top:1px solid #303030}
 #standards td:last-child{color:var(--accent);font-weight:800}
 #standards th small{color:#aaa;font-size:11px;font-weight:400}
-#standards .stdFoot{margin-top:20px;border-top:1px solid #343434;padding-top:15px}
+#standards .stdFormula{--accent:var(--orange);border-top:1px solid #343434;padding-top:20px}
+#standards .stdEquation{padding:12px 6px;border-radius:10px;background:#241a11;color:#ffc37d;text-align:center;font-weight:700;font-size:clamp(12px,3.5vw,16px);line-height:1.6}
+.stdFormula strong,.stdFormula b{color:var(--bonus)}
+#standards .stdExample{--accent:#fff;padding:16px;border-radius:14px;border:1px solid #363636;background:#191919;font-variant-numeric:tabular-nums}
+.stdExample dl,.stdSeasons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.stdExample dl{margin:16px 0 0;font-weight:bold}
+.stdExample dt{font-size:clamp(11px,3.2vw,14px);color:var(--accent)}
+.stdExample dd{margin:4px 0 0;font-size:21px}
+#standards .stdAverage{text-align:center;color:#eee;border-bottom:1px solid #333;padding-bottom:13px;margin-bottom:14px}
+.stdSeasons{margin:10px 0 15px}
+#standards .stdSeasons label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #444;border-radius:9px;font-weight:bold;cursor:pointer}
+#standards .stdSeasons label:has(:checked){background:#30233d;border-color:#9562bc;color:#e6caff}
+.stdSeasons input{margin:0;accent-color:var(--bonus);width:15px;height:15px;cursor:pointer}
+.stdExample output span{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:14px;color:var(--bonus)}
+.stdExample output span+span{margin-top:9px;border-top:1px solid #383838;padding-top:8px;color:#fff;font-weight:bold}
+.stdExample output strong{font-size:24px;color:var(--orange)}
 @media(max-width:540px){
+ #standards .stdExample{padding:13px 9px}
+ .stdExample output span{font-size:13px}
  .boardActions{gap:6px}.boardActions button{font-size:13px}
  #standards header{padding:14px 12px 12px}.stdBody{padding:0 12px 16px}
  #standards h2{font-size:23px}#standards h3{font-size:17px}
