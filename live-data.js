@@ -6,6 +6,7 @@
   let timer = null;
   let syncing = false;
   let lastGeneratedAt = null;
+  let lastSuccessfulRefresh = 0;
 
   let sportFilterInstalled = false;
   let sportFilterEl = null;
@@ -74,8 +75,8 @@
     let badge = document.getElementById('dataSourceBadge');
     if (!badge) { badge = document.createElement('span'); badge.id = 'dataSourceBadge'; badge.style.cssText = 'display:inline-block;margin-left:10px;padding:4px 7px;border-radius:999px;font-size:9px;letter-spacing:.1em;font-weight:900;vertical-align:middle;border:1px solid #3a3a3a;color:#aaa;background:#151515'; brand.appendChild(badge); }
     if (mode === 'live') { badge.textContent = 'LIVE SHEET'; badge.style.color = '#8cf0aa'; badge.style.borderColor = '#285d38'; badge.style.background = '#102217'; badge.title = detail || 'Live sanitized data from the master Google Sheet'; }
-    else if (mode === 'syncing') { badge.textContent = 'SYNCING'; badge.style.color = '#f2c66d'; badge.style.borderColor = '#5e4a20'; badge.style.background = '#231d10'; badge.title = 'Refreshing athlete data'; }
-    else { badge.textContent = 'SNAPSHOT'; badge.style.color = '#aaa'; badge.style.borderColor = '#3a3a3a'; badge.style.background = '#151515'; badge.title = detail || 'Bundled preview data'; }
+    else if (mode === 'syncing') { badge.textContent = 'SYNCING'; badge.style.color = '#f2c66d'; badge.style.borderColor = '#5e4a20'; badge.style.background = '#231d10'; badge.title = 'Refreshing athlete data. Showing the latest available data until the sheet loads.'; }
+    else { badge.textContent = 'SNAPSHOT'; badge.style.color = '#aaa'; badge.style.borderColor = '#3a3a3a'; badge.style.background = '#151515'; badge.title = (detail || 'Bundled preview data') + (lastGeneratedAt ? ' · Last live sync: '+lastGeneratedAt : (window.GLOBE_SNAPSHOT_AT ? ' · Snapshot: '+window.GLOBE_SNAPSHOT_AT : '')); }
   }
   function validPayload(p){ return !!(p && p.ok !== false && Array.isArray(p.athletes) && p.athletes.length); }
   function replaceAthletes(payload){
@@ -85,6 +86,7 @@
     DATA.athletes.splice(0, DATA.athletes.length, ...incoming);
     window.globeReviewDataSource='Live Sheet · '+String(payload.generatedAt||'timestamp unavailable');
     lastGeneratedAt = payload.generatedAt || null;
+    lastSuccessfulRefresh = Date.now();
     const count = document.getElementById('athleteCount'); if (count) count.textContent = `${DATA.athletes.length} athletes loaded`;
     if (SPORT_FILTER_PREVIEW && sportFilterInstalled) { refreshSportOptions(); sportFilteredDraw(); } else if (typeof draw === 'function') draw();
     const profile = document.getElementById('profile');
@@ -113,9 +115,12 @@
     } catch (err) { console.warn('Live athlete sync failed; using current data.', err); setBadge('snapshot', 'Live sync unavailable; showing last loaded data'); }
     finally { syncing = false; }
   }
+  // Returning to the leaderboard uses the same data as the profile and refreshes an old sync.
+  window.globeRefreshData=()=>{if(!lastSuccessfulRefresh||Date.now()-lastSuccessfulRefresh>=15000)return sync();};
   function loadConfigThenStart(){
     installSportFilterPreview();
     if(window.GLOBE_DIRECTORY_PREVIEW)return;
+    setBadge('syncing');
     const s = document.createElement('script'); s.src = `config.js?v=${Date.now()}`;
     s.onload = () => { sync(); timer = setInterval(sync, REFRESH_MS); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); };
     s.onerror = () => setBadge('snapshot', 'Could not load live-data configuration');

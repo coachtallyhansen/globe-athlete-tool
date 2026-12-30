@@ -2139,8 +2139,7 @@ window.GLOBE_APPROVED_PHOTOS = [
     "gender": "Male",
     "sport": "Baseball",
     "sourceYear": 2025,
-    "file": "8637091b8de464ef938b15d9d5232526.webp",
-    "position": "center top"
+    "file": "67326fbf2e90cf16fffa5d51e7326f2e.webp"
   },
   {
     "id": "502a908e-7c02-4e99-af53-b0a22773b7e1",

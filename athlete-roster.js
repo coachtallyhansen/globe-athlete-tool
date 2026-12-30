@@ -60,15 +60,18 @@
  function reviewedRows(rows,roster,snapshot){
    let result=rows.slice();
    for(const [id,otherId,year,best] of [
-     ['female-102',snapshot?'female-120':'female-117','So',true],
+     ['female-102','female-117','So',true],
      ['male-157','male-222','So',false]
    ]){
      const a=roster.find(x=>x.rowId===id);
      if(!a||!validId(a.id))continue;
      const pair=result.filter(r=>r.name===a.name&&r.gender===a.gender);
      if(pair.length!==2)continue;
-     const primary=pair.find(r=>r.id===(snapshot&&best?'female-107':id)&&r.year===a.year);
-     const other=pair.find(r=>r.id===otherId&&r.year===year);
+     // Current snapshots carry live row IDs. Older cached snapshots used a reviewed legacy pair.
+     const primary=pair.find(r=>r.id===id&&r.year===a.year)||
+       (snapshot&&best?pair.find(r=>r.id==='female-107'&&r.year===a.year):null);
+     const other=pair.find(r=>r.id===otherId&&r.year===year)||
+       (snapshot&&best?pair.find(r=>r.id==='female-120'&&r.year===year):null);
      if(!primary||!other||pair.some(r=>r.athleteId&&r.athleteId!==a.id))continue;
      const combined=best?bestResults(primary,other):primary;
      result=result.filter(r=>r!==other).map(r=>r===primary?{...combined,sourceIds:[other.id]}:r);
