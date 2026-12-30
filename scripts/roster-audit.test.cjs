@@ -9,6 +9,11 @@ const a={id:'male-8',name:'Test Athlete',year:'Jr',gender:'Male',sports:['🏈']
 const result=audit({csv,directory,catalog:[],bundle:[],live:{ok:true,athletes:[a]},inventory:[{name:'Athlete, Test.jpg',sport:'Baseball',year:2025}],schoolYear:'2026-27'});
 assert.equal(result.athletes,1);assert.equal(result.directoryIssues[0].type,'participation change');
 assert.equal(result.photoIssues.find(x=>x.sport==='Baseball').latestSourceYear,2025);
+assert.equal(result.photoImports.length,1);
+assert.equal(result.photoImports[0].sport,'Baseball');
+const duplicate=audit({csv,directory,catalog:[],bundle:[],live:{ok:true,athletes:[a]},inventory:[{name:'Athlete, Test.jpg',sport:'Baseball',year:2025},{name:'Test Athlete.jpg',sport:'Baseball',year:2025}],schoolYear:'2026-27'});
+assert.equal(duplicate.photoImports.length,0);
+assert(duplicate.photoIssues.some(x=>x.type==='ambiguous named source'));
 assert(result.scoreIssues.some(x=>x.type==='season bonus mismatch'));
 assert(result.scoreIssues.some(x=>x.type==='missing snapshot row'));
 assert(!JSON.stringify(result).includes('private@example.test'));

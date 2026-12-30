@@ -45,7 +45,7 @@ function audit({csv,directory,catalog,bundle,live,inventory,schoolYear,assetExis
   if(!/^\d{4}-\d{2}$/.test(schoolYear))throw Error('Expected school year YYYY-YY');
   const firstYear=Number(schoolYear.slice(0,4));
   const entries=parseCSV(csv).filter(r=>r.school==='GHS'&&r.year);
-  const report={schoolYear,ghsRows:entries.length,athletes:0,matched:0,registrationIssues:[],directoryIssues:[],photoIssues:[],scoreIssues:[],photoInventoryChecked:Array.isArray(inventory),liveScoreChecked:!!live?.ok&&Array.isArray(live.athletes),snapshotRows:bundle.length,liveRows:live?.athletes?.length??null};
+  const report={schoolYear,ghsRows:entries.length,athletes:0,matched:0,registrationIssues:[],directoryIssues:[],photoIssues:[],photoImports:[],scoreIssues:[],photoInventoryChecked:Array.isArray(inventory),liveScoreChecked:!!live?.ok&&Array.isArray(live.athletes),snapshotRows:bundle.length,liveRows:live?.athletes?.length??null};
   const matched=new Set(), seen=new Set();
   if(report.liveScoreChecked){
     const old=new Map(bundle.map(row=>[row[0],row]));
@@ -76,7 +76,17 @@ function audit({csv,directory,catalog,bundle,live,inventory,schoolYear,assetExis
       const good=candidates.length===1&&/^[a-f0-9]{32}\.webp$/.test(candidates[0].file)&&assetExists(candidates[0].file);
       const sources=(inventory||[]).filter(x=>x.sport===sport&&names.includes(norm(sports.filename(x.name))));
       const newest=Math.max(...sources.map(x=>Number(x.year)));
-      if(sources.filter(x=>Number(x.year)===newest).length>1)report.photoIssues.push({type:'ambiguous named source',name:a.name,sport});
+      const latest=sources.filter(x=>Number(x.year)===newest);
+      const isAmbiguous=latest.length>1;
+      if(isAmbiguous)report.photoIssues.push({type:'ambiguous named source',name:a.name,sport});
+      const needsImport=!good||(Number.isFinite(newest)&&newest>Number(candidates[0].sourceYear||firstYear));
+      if(needsImport && latest.length===1 && candidates.length<=1){
+        const source=latest[0],sourceName=norm(sports.filename(source.name));
+        const otherRosterIdentity=directory.some(b=>b.id!==a.id&&b.active&&(b.sports||[]).includes(sport)&&[b.name,...(b.aliases||[])].some(n=>norm(n)===sourceName));
+        const otherExportIdentity=entries.some(b=>b!==r&&norm(b.name)===sourceName&&registrations(b,schoolYear).pairs.some(p=>p.sport===sport));
+        if(otherRosterIdentity||otherExportIdentity)report.photoIssues.push({type:'photo identity ambiguous across athletes',name:a.name,sport});
+        else report.photoImports.push({athleteId:a.id,name:a.name,sport,source:{name:source.name,year:Number(source.year),...(source.id?{id:source.id}:{})},action:good?'replace with newer portrait':'add portrait'});
+      }
       if(!good)report.photoIssues.push({type:candidates.length>1?'duplicate approved portrait':'missing approved portrait',name:a.name,sport,latestSourceYear:Number.isFinite(newest)?newest:null});
       else if(Number.isFinite(newest)&&newest>Number(candidates[0].sourceYear||firstYear))report.photoIssues.push({type:'newer source available',name:a.name,sport,latestSourceYear:newest});
       else if(Number(candidates[0].sourceYear||firstYear)<firstYear)report.photoIssues.push({type:'prior-season fallback',name:a.name,sport});
@@ -101,13 +111,13 @@ if(require.main===module){
     const [csvPath,schoolYear,out,livePath,inventoryPath]=process.argv.slice(2);
     if(!csvPath||!schoolYear||!out)throw Error('Usage: node scripts/roster-audit.cjs roster.csv YYYY-YY /private/report.json [public-live.json] [photo-inventory.json]');
     const root=path.resolve(__dirname,'..'),w={};const load=p=>vm.runInNewContext(fs.readFileSync(path.join(root,p),'utf8'),{window:w});
-    load('athlete-data/directory.js');load('athlete-data/portraits/catalog.js');
+    load('athlete-data/portraits/catalog.js');load('athlete-data/directory.js');
     for(const name of fs.readdirSync(path.join(root,'athlete-data')).filter(x=>/^(fe)?male-(sr|jr|so|fr)(-\d+)?\.js$/.test(x)))load('athlete-data/'+name);
     const read=p=>p?JSON.parse(fs.readFileSync(p,'utf8')):undefined;
     const report=audit({csv:fs.readFileSync(csvPath,'utf8'),directory:w.GLOBE_ATHLETE_ROSTER,catalog:w.GLOBE_APPROVED_PHOTOS,bundle:w.ATHLETE_CHUNKS||[],live:read(livePath),inventory:read(inventoryPath),schoolYear,assetExists:f=>fs.existsSync(path.join(root,'athlete-data','portraits',f))});
     const dest=path.resolve(out);if(dest===root||dest.startsWith(root+path.sep))throw Error('Audit report must be written outside the public repository');
     fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');
-    console.log(JSON.stringify({athletes:report.athletes,matched:report.matched,registrationIssues:report.registrationIssues.length,directoryIssues:report.directoryIssues.length,photoIssues:report.photoIssues.length,scoreIssues:report.scoreIssues.length,photoInventoryChecked:report.photoInventoryChecked,liveScoreChecked:report.liveScoreChecked}));
+    console.log(JSON.stringify({athletes:report.athletes,matched:report.matched,registrationIssues:report.registrationIssues.length,directoryIssues:report.directoryIssues.length,photoIssues:report.photoIssues.length,photoImports:report.photoImports.length,scoreIssues:report.scoreIssues.length,photoInventoryChecked:report.photoInventoryChecked,liveScoreChecked:report.liveScoreChecked}));
   }catch(e){console.error(e.message);process.exitCode=1;}
 }
 module.exports={parseCSV,registrations,audit,encode};
